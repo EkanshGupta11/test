@@ -46,10 +46,11 @@
   - PU-005: 100
 - **by_zone:**
   - Purdue Level 1 - Segmented Cell/Area: 1
+  - air_gapped: 1
   - control_zone: 98
   - corporate: 173
   - data_centre: 134
-  - dmz: 206
+  - dmz: 205
   - internet_edge: 87
   - operations_zone: 103
   - safety_zone: 98
@@ -129,7 +130,7 @@
 ## Network Architecture
 - **purdue_levels_present:** [0, 1, 2, 3, 4, 5]
 - **purdue_levels_missing_from_0_to_5:** []
-- **dmz_asset_count:** 206
+- **dmz_asset_count:** 205
 - **internet_or_edge_zone_asset_count:** 87
 
 ## Ot Patchability

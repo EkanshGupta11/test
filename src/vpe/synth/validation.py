@@ -254,6 +254,12 @@ def validate_week3_outputs(
             "remote_access_enabled",
         ):
             require(_bool(s2, field) is False, f"S2: {field} must be false.")
+
+        require(
+            s2.get("network_zone") == "air_gapped" and s2.get("zone") == "air_gapped",
+            "S2: network zone must be air-gapped.",
+        )
+
         require(
             _number(s2, "criticality_score") is not None
             and _number(s2, "criticality_score") <= 0.10,

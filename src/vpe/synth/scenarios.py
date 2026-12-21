@@ -310,6 +310,7 @@ def main():
             "internet_exposed": False,
             "reachable_from_corporate_it": False,
             "remote_access_enabled": False,
+            "zone": "air_gapped",
             "criticality_score": 0.10,
             "criticality_level": 1,
             "exposure_score": 0.05,
@@ -325,7 +326,7 @@ def main():
             "expected_action": "Deprioritise relative to CVSS-only ranking",
             "notes": (
                 f"CVSS {selected_2['cvss']}; EPSS {selected_2['epss']}; "
-                "isolated low-criticality host."
+                "air-gapped, isolated low-criticality host."
             ),
         }
     )
