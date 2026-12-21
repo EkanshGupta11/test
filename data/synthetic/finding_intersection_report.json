@@ -1,0 +1,38 @@
+{
+  "cpe_candidate_asset_pairs": 46093,
+  "cpe_candidate_pairs_intersecting_curated_findings": 250,
+  "cpe_candidate_pairs_intersecting_final_findings": 17964,
+  "cpe_candidate_pairs_intersecting_oval_findings": 17714,
+  "cpe_candidates_pending_manual_review": 8915,
+  "cpe_candidates_requiring_package_evidence": 19214,
+  "curated_lookup_generated_pairs": 750,
+  "final_findings": 23046,
+  "final_findings_intersecting_curated_lookup": 750,
+  "final_findings_with_ubuntu_oval_evidence": 22296,
+  "final_findings_without_curated_oval_or_scenario_classification": 0,
+  "final_unique_cves": 388,
+  "finding_pair_source_counts": {
+    "canonical_ubuntu_oval_package_rule": 22296,
+    "hand_curated_product_family_lookup": 750
+  },
+  "pairs_in_both_curated_and_oval_sets": 0,
+  "planted_scenario_pairs": 183,
+  "scenario_cves": {
+    "S1": "CVE-2023-20198",
+    "S2": "CVE-2026-44631",
+    "S3": "CVE-2026-42897",
+    "S4": "CVE-2022-38465",
+    "S5": "CVE-2026-59241",
+    "S6": "CVE-2022-30315",
+    "S7": "CVE-2024-38474",
+    "S8": "CVE-2022-39429"
+  },
+  "threat_intelligence_intersection": {
+    "high_cvss_low_epss_cves_in_findings": 7,
+    "kev_cves_in_findings": 10,
+    "medium_cvss_high_epss_cves_in_findings": 2,
+    "old_published_before_2015_cves_in_findings": 1,
+    "published_date_coverage_in_findings": 388,
+    "recent_published_2024_onward_cves_in_findings": 84
+  }
+}

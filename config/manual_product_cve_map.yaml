@@ -1,0 +1,71 @@
+product_families:
+- vendor: Cisco
+  product: IOS XE
+  mappings:
+  - cve_id: CVE-2023-20198
+    affected_models:
+    - 17.6.5
+    required_conditions:
+      web_ui_enabled: true
+      web_ui_security_smu_installed: false
+    review_status: manually_verified
+    mapping_method: vendor_advisory
+    source_urls:
+    - https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-iosxe-webui-privesc-j22SaA4z.html
+- vendor: Siemens
+  product: SIMATIC S7
+  mappings:
+  - cve_id: CVE-2022-38465
+    affected_firmware_by_model:
+      S7-1200: V4.5.0
+      S7-1500: V2.9.2
+    review_status: manually_verified
+    mapping_method: Siemens_ProductCERT_advisory
+    source_urls:
+    - https://cert-portal.siemens.com/productcert/pdf/ssa-568428.pdf
+    - https://github.com/advisories/GHSA-45px-m6q7-hv4p
+- vendor: Honeywell
+  product: Safety Manager
+  mappings:
+  - cve_id: CVE-2022-30315
+    affected_models:
+    - Rxxxx
+    review_status: manually_verified
+    mapping_method: ICS_research_and_advisory
+    source_urls:
+    - https://www.forescout.com/research-labs/ot-icefall/
+    - https://www.tenable.com/plugins/ot/500656
+- vendor: Apache
+  product: HTTP Server
+  mappings:
+  - cve_id: CVE-2024-38474
+    affected_versions:
+    - 2.4 before 2.4.60
+    review_status: manually_verified
+    mapping_method: Apache_security_advisory
+    source_urls:
+    - https://httpd.apache.org/security/vulnerabilities_24.html
+    - https://nvd.nist.gov/vuln/detail/CVE-2024-38474
+    - https://access.redhat.com/security/cve/cve-2024-38474
+    required_conditions:
+      mod_rewrite_enabled: true
+      unsafe_rewrite_rules_present: true
+    applicability_note: Apache HTTP Server 2.4.0 through 2.4.59; requires mod_rewrite
+      and unsafe rewrite rules.
+  - cve_id: CVE-2026-44631
+    affected_versions:
+    - 2.4 before 2.4.68
+    review_status: manually_verified
+    mapping_method: CVE_program_record
+    source_urls:
+    - https://www.cve.org/CVERecord?id=2026-44631
+- vendor: Microsoft
+  product: Exchange Server
+  mappings:
+  - cve_id: CVE-2026-42897
+    affected_models:
+    - '2019'
+    review_status: manually_verified
+    mapping_method: Microsoft_security_advisory
+    source_urls:
+    - https://techcommunity.microsoft.com/blog/Exchange/addressing-exchange-server-may-2026-vulnerability-cve-2026-42897/4518498

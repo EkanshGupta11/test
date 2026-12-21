@@ -1,0 +1,17 @@
+{
+  "review_rows": 651,
+  "unique_cves": 535,
+  "families": {
+    "Apache / HTTP Server": 141,
+    "Canonical / Ubuntu Server": 510
+  },
+  "review_signal_counts": {
+    "NVD_EXACT_CPE_AND_VERSION_RANGE_MATCH_MANUAL_REVIEW": 651
+  },
+  "manual_decisions_completed": 0,
+  "approved_decisions": 0,
+  "rejected_decisions": 0,
+  "needs_context_decisions": 0,
+  "pending_decisions": 651,
+  "note": "NVD CPE and version-range matches are evidence for human review, not approvals. The NVD configuration AND/OR logic and product specific conditions must be checked. Ubuntu package-level applicability is not established without installed package data."
+}

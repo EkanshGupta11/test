@@ -25,7 +25,7 @@ def test_load_assets_csv(tmp_path):
     assert len(assets) == 2
     assert assets[0].asset_id == "A001"
     assert assets[0].safety_critical is False
-    assert assets[1].asset_type == "OT"
+    assert assets[1].asset_class == "OT"
     assert assets[1].safety_critical is True
 
 

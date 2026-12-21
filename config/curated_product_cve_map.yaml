@@ -1,0 +1,286 @@
+schema_version: 1
+mapping_policy: Explicit product-family mappings only. Automatically discovered CPE candidate families
+  are excluded. Manual vendor-specific rules take precedence over duplicate base rules.
+product_families:
+- vendor: Apache
+  product: HTTP Server
+  mappings:
+  - cve_id: CVE-2024-38474
+    affected_versions:
+    - 2.4 before 2.4.60
+    review_status: manually_verified
+    mapping_method: Apache_security_advisory
+    source_urls:
+    - https://httpd.apache.org/security/vulnerabilities_24.html
+    - https://nvd.nist.gov/vuln/detail/CVE-2024-38474
+    - https://access.redhat.com/security/cve/cve-2024-38474
+    required_conditions:
+      mod_rewrite_enabled: true
+      unsafe_rewrite_rules_present: true
+    applicability_note: Apache HTTP Server 2.4.0 through 2.4.59; requires mod_rewrite and unsafe rewrite
+      rules.
+  - cve_id: CVE-2026-44631
+    affected_versions:
+    - 2.4 before 2.4.68
+    review_status: manually_verified
+    mapping_method: CVE_program_record
+    source_urls:
+    - https://www.cve.org/CVERecord?id=2026-44631
+  curation_basis: explicit_project_mapping
+- vendor: Cisco
+  product: IOS XE
+  mappings:
+  - cve_id: CVE-2023-20198
+    affected_models:
+    - 17.6.5
+    required_conditions:
+      web_ui_enabled: true
+      web_ui_security_smu_installed: false
+    review_status: manually_verified
+    mapping_method: vendor_advisory
+    source_urls:
+    - https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-iosxe-webui-privesc-j22SaA4z.html
+  curation_basis: explicit_project_mapping
+- vendor: Honeywell
+  product: Safety Manager
+  mappings:
+  - cve_id: CVE-2022-30315
+    affected_models:
+    - Rxxxx
+    review_status: manually_verified
+    mapping_method: ICS_research_and_advisory
+    source_urls:
+    - https://www.forescout.com/research-labs/ot-icefall/
+    - https://www.tenable.com/plugins/ot/500656
+  curation_basis: explicit_project_mapping
+- vendor: Microsoft
+  product: Exchange Server
+  mappings:
+  - cve_id: CVE-2026-42897
+    affected_models:
+    - '2019'
+    review_status: manually_verified
+    mapping_method: Microsoft_security_advisory
+    source_urls:
+    - https://techcommunity.microsoft.com/blog/Exchange/addressing-exchange-server-may-2026-vulnerability-cve-2026-42897/4518498
+  curation_basis: explicit_project_mapping
+- family: oracle_database
+  asset_profile: Database Server
+  vendor: Oracle
+  product: Oracle Database
+  mappings:
+  - cve_id: CVE-2022-39429
+    affected_versions:
+    - 19c
+    - 21c
+    source:
+      advisory: CPU January 2023
+      url: https://www.oracle.com/security-alerts/cpujan2023verbose.html
+    applicability_note: NVD explicitly identifies Oracle Database Server 19c and 21c.
+  curation_basis: explicit_project_mapping
+- family: modicon_controllers
+  asset_profile: RTU
+  vendor: Schneider Electric
+  product: Modicon
+  mappings:
+  - cve_id: CVE-2019-6841
+    affected_firmware_by_model:
+      M340: SV3.50
+      M580: SV4.10
+    source:
+      advisory: SEVD-2019-281-02 v7.0
+      url: https://www.se.com/in/en/download/document/SEVD-2019-281-02/
+    applicability_note: M340 firmware before SV3.50 and standard M580 CPU firmware before SV4.10. M580
+      CPU Safety has a separate SV4.21 boundary and is not represented as a separate product variant in
+      this synthetic inventory.
+  - cve_id: CVE-2019-6842
+    affected_firmware_by_model:
+      M340: SV3.50
+      M580: SV4.10
+    source:
+      advisory: SEVD-2019-281-02 v7.0
+      url: https://www.se.com/in/en/download/document/SEVD-2019-281-02/
+    applicability_note: M340 firmware before SV3.50 and standard M580 CPU firmware before SV4.10. M580
+      CPU Safety has a separate SV4.21 boundary and is not represented as a separate product variant in
+      this synthetic inventory.
+  - cve_id: CVE-2019-6843
+    affected_firmware_by_model:
+      M340: SV3.50
+      M580: SV4.10
+    source:
+      advisory: SEVD-2019-281-02 v7.0
+      url: https://www.se.com/in/en/download/document/SEVD-2019-281-02/
+    applicability_note: M340 firmware before SV3.50 and standard M580 CPU firmware before SV4.10. M580
+      CPU Safety has a separate SV4.21 boundary and is not represented as a separate product variant in
+      this synthetic inventory.
+  - cve_id: CVE-2019-6844
+    affected_firmware_by_model:
+      M340: SV3.50
+      M580: SV4.10
+    source:
+      advisory: SEVD-2019-281-02 v7.0
+      url: https://www.se.com/in/en/download/document/SEVD-2019-281-02/
+    applicability_note: M340 firmware before SV3.50 and standard M580 CPU firmware before SV4.10. M580
+      CPU Safety has a separate SV4.21 boundary and is not represented as a separate product variant in
+      this synthetic inventory.
+  - cve_id: CVE-2019-6846
+    affected_firmware_by_model:
+      M340: SV3.50
+      M580: SV4.10
+    source:
+      advisory: SEVD-2019-281-02 v7.0
+      url: https://www.se.com/in/en/download/document/SEVD-2019-281-02/
+    applicability_note: M340 firmware before SV3.50 and standard M580 CPU firmware before SV4.10. M580
+      CPU Safety has a separate SV4.21 boundary and is not represented as a separate product variant in
+      this synthetic inventory.
+  - cve_id: CVE-2019-6847
+    affected_firmware_by_model:
+      M340: SV3.50
+      M580: SV4.10
+    source:
+      advisory: SEVD-2019-281-02 v7.0
+      url: https://www.se.com/in/en/download/document/SEVD-2019-281-02/
+    applicability_note: M340 firmware before SV3.50 and standard M580 CPU firmware before SV4.10. M580
+      CPU Safety has a separate SV4.21 boundary and is not represented as a separate product variant in
+      this synthetic inventory.
+  curation_basis: explicit_project_mapping
+- family: simatic_s7
+  asset_profile: PLC
+  vendor: Siemens
+  product: SIMATIC S7
+  mappings:
+  - cve_id: CVE-2019-10943
+    affected_models:
+    - S7-1200
+    - S7-1500
+    source:
+      advisory: SSA-232418
+      url: https://cert-portal.siemens.com/productcert/html/ssa-232418.html
+    applicability_note: NVD description explicitly identifies S7-1200 and S7-1500 CPU families.
+  - cve_id: CVE-2011-20001
+    affected_firmware:
+    - < V2.0.3
+    source:
+      advisory: SSA-625789
+      url: https://cert-portal.siemens.com/productcert/html/ssa-625789.html
+    applicability_note: SIMATIC S7-1200 CPU V1/V2 firmware versions below V2.0.3.
+    affected_firmware_by_model:
+      S7-1200: V2.0.3
+  - cve_id: CVE-2011-20002
+    affected_firmware:
+    - < V2.0.2
+    source:
+      advisory: SSA-625789
+      url: https://cert-portal.siemens.com/productcert/html/ssa-625789.html
+    applicability_note: SIMATIC S7-1200 CPU V1/V2 firmware versions below V2.0.2.
+    affected_firmware_by_model:
+      S7-1200: V2.0.2
+  - cve_id: CVE-2022-38465
+    affected_firmware_by_model:
+      S7-1200: V4.5.0
+      S7-1500: V2.9.2
+    review_status: manually_verified
+    mapping_method: Siemens_ProductCERT_advisory
+    source_urls:
+    - https://cert-portal.siemens.com/productcert/pdf/ssa-568428.pdf
+    - https://github.com/advisories/GHSA-45px-m6q7-hv4p
+  curation_basis: explicit_project_mapping
+- family: wincc
+  asset_profile: HMI
+  vendor: Siemens
+  product: SIMATIC WinCC
+  mappings:
+  - cve_id: CVE-2026-59241
+    affected_versions:
+    - '7.5'
+    source:
+      advisory: SSA-550198
+      url: https://cert-portal.siemens.com/productcert/html/ssa-550198.html
+    applicability_note: NVD identifies all SIMATIC WinCC V7.5 versions. V8.0 has an update-specific boundary,
+      so it is not included.
+  curation_basis: explicit_project_mapping
+- family: tia_portal
+  asset_profile: Engineering Workstation
+  vendor: Siemens
+  product: TIA Portal
+  mappings:
+  - cve_id: CVE-2022-46141
+    affected_versions:
+    - V17
+    - V18
+    source:
+      advisory: SSA-887801
+      url: https://cert-portal.siemens.com/productcert/html/ssa-887801.html
+    applicability_note: NVD identifies SIMATIC STEP 7 (TIA Portal), all versions below V19.
+  curation_basis: explicit_project_mapping
+- family: wordpress
+  asset_profile: WordPress Web Application
+  vendor: WordPress
+  product: WordPress
+  mappings:
+  - cve_id: CVE-2026-60137
+    affected_versions:
+    - 6.8.x before 6.8.6
+    - 6.9.x before 6.9.5
+    - 7.0.x before 7.0.2
+    advisory: NVD
+    applicability_note: WordPress 6.8.0-6.8.5, 6.9.0-6.9.4, and 7.0.0-7.0.1.
+    source:
+      advisory: NVD CVE-2026-60137
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-60137
+  curation_basis: explicit_project_mapping
+scenario_cves:
+- cve_id: CVE-2023-20198
+  scenario: internet_facing_kev
+  vendor: Cisco
+  product: IOS XE
+  asset_profile: Network
+  source:
+    advisory: Cisco IOS XE Web UI Privilege Escalation
+    url: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-webui-privesc-j22SaA4z
+  applicability_note: Only applicable when the affected IOS XE release and Web UI feature conditions are
+    satisfied.
+  required_conditions:
+    internet_exposed: true
+    remote_access_enabled: true
+    web_ui_enabled: true
+    product_version: 17.6.5
+    web_ui_security_smu_installed: false
+- cve_id: CVE-2022-38465
+  scenario: unpatchable_legacy_plc
+  vendor: Siemens
+  product: SIMATIC S7
+  asset_profile: PLC
+  source:
+    advisory: SSA-568427
+    url: https://cert-portal.siemens.com/productcert/html/ssa-568427.html
+  applicability_note: S7-1200 firmware below V4.5.0; the selected simulated asset uses V4.4.0.
+  required_conditions:
+    product_version: S7-1200
+    firmware_version: V4.4.0
+    patching_feasible: false
+- cve_id: CVE-2022-30315
+  scenario: safety_system_network_cve
+  vendor: Honeywell
+  product: Safety Manager
+  source:
+    advisory: CISA ICSA-22-207-02
+    url: https://www.cisa.gov/news-events/ics-advisories/icsa-22-207-02
+  applicability_note: Critical network-exploitable flaw in the unauthenticated Safety Builder logic-download
+    protocol; confirmed on Safety Manager R152.2.
+  required_conditions:
+    firmware_version: R152.2
+    safety_critical: true
+    reachable_from_corporate_it: true
+    remote_access_enabled: true
+- cve_id: CVE-2026-42897
+  scenario: medium_cvss_high_epss_kev
+  vendor: Microsoft
+  product: Exchange Server
+  source:
+    advisory: Microsoft Exchange Server May 2026 security advisory
+    url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-42897
+  applicability_note: On-premises Exchange Server 2016, 2019 and Subscription Edition; all update levels
+    affected.
+  required_conditions:
+    product_version: '2019'

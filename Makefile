@@ -1,4 +1,3 @@
-
 .PHONY: setup test lint synth enrich score run-api run-ui
 
 setup:
@@ -11,7 +10,7 @@ lint:
 	python -m ruff check .
 
 synth:
-	@echo "Synthetic data generator not implemented yet."
+	python -m vpe.synth.cli
 
 enrich:
 	python -m vpe.enrich.cli --input $(INPUT) --output $(OUTPUT)

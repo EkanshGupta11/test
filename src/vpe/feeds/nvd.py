@@ -1,5 +1,6 @@
 import json
 import re
+import time
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -261,3 +262,218 @@ def load_nvd_snapshot(input_path: str | Path) -> dict[str, Any]:
         raise ValueError("NVD snapshot is missing its records")
 
     return snapshot
+
+
+def _validate_cpe_name(cpe_name: str) -> None:
+    """Validate the basic structure of a formatted CPE 2.3 name."""
+    if not isinstance(cpe_name, str):
+        raise ValueError("CPE name must be a string")
+
+    components = cpe_name.split(":")
+
+    if (
+        len(components) != 13
+        or components[0] != "cpe"
+        or components[1] != "2.3"
+        or components[2] not in {"a", "o", "h"}
+        or any(component in {"", "*"} for component in components[2:6])
+    ):
+        raise ValueError(f"Invalid or incomplete CPE 2.3 name: {cpe_name!r}")
+
+
+def fetch_nvd_cves_by_cpe(
+    cpe_names: list[str],
+    session: requests.Session | None = None,
+    timeout: int = DEFAULT_TIMEOUT,
+    api_key: str | None = None,
+    url: str | None = None,
+    request_interval_seconds: float = 6.0,
+) -> dict[str, dict[str, Any]]:
+    """Fetch CVEs affecting the supplied exact CPE names from the live NVD API."""
+    if not isinstance(cpe_names, list) or not cpe_names:
+        raise ValueError("At least one CPE name must be provided")
+
+    if (
+        isinstance(request_interval_seconds, bool)
+        or not isinstance(request_interval_seconds, (int, float))
+        or request_interval_seconds < 0
+    ):
+        raise ValueError("request_interval_seconds must be a non-negative number")
+
+    normalized_names = list(dict.fromkeys(cpe_names))
+
+    for cpe_name in normalized_names:
+        _validate_cpe_name(cpe_name)
+
+    client = session or requests
+    headers = {"apiKey": api_key} if api_key else {}
+    feed_url = url or load_feed_config().nvd_url
+
+    results: dict[str, dict[str, Any]] = {}
+    request_count = 0
+
+    for cpe_name in normalized_names:
+        start_index = 0
+
+        while True:
+            if request_count:
+                time.sleep(request_interval_seconds)
+
+            vulnerable_feed_url = f"{feed_url}{'&' if '?' in feed_url else '?'}isVulnerable"
+
+            response = client.get(
+                vulnerable_feed_url,
+                params={
+                    "cpeName": cpe_name,
+                    "resultsPerPage": 2000,
+                    "startIndex": start_index,
+                },
+                headers=headers,
+                timeout=timeout,
+            )
+            request_count += 1
+            response.raise_for_status()
+
+            try:
+                payload = response.json()
+            except ValueError as exc:
+                raise ValueError("NVD response is not valid JSON") from exc
+
+            if not isinstance(payload, dict):
+                raise ValueError("NVD response must be a JSON object")
+
+            vulnerabilities = payload.get("vulnerabilities")
+            total_results = payload.get("totalResults")
+
+            if not isinstance(vulnerabilities, list):
+                raise ValueError("NVD response has no valid vulnerabilities list")
+
+            if (
+                isinstance(total_results, bool)
+                or not isinstance(total_results, int)
+                or total_results < 0
+            ):
+                raise ValueError("NVD response has an invalid totalResults value")
+
+            for index, entry in enumerate(vulnerabilities):
+                if not isinstance(entry, dict):
+                    raise ValueError(f"Invalid NVD vulnerability entry at index {index}")
+
+                parsed = _parse_cve_record(entry)
+                cve_id = parsed["cve_id"]
+
+                cve_object = entry.get("cve", {})
+                configurations = cve_object.get("configurations", [])
+
+                if not isinstance(configurations, list):
+                    configurations = []
+
+                parsed["configurations"] = configurations
+                parsed["matched_cpe_names"] = [cpe_name]
+
+                if cve_id in results:
+                    results[cve_id]["matched_cpe_names"].append(cpe_name)
+                else:
+                    results[cve_id] = parsed
+
+            start_index += len(vulnerabilities)
+
+            if start_index >= total_results or not vulnerabilities:
+                break
+
+    return results
+
+
+def fetch_nvd_cpe_dictionary(
+    keyword: str,
+    session: requests.Session | None = None,
+    timeout: int = DEFAULT_TIMEOUT,
+    api_key: str | None = None,
+    url: str = "https://services.nvd.nist.gov/rest/json/cpes/2.0",
+    request_interval_seconds: float = 6.0,
+) -> dict[str, dict[str, Any]]:
+    """Search the official NVD CPE dictionary and return records by CPE name."""
+    if not isinstance(keyword, str) or not keyword.strip():
+        raise ValueError("A non-empty CPE search keyword is required")
+
+    if (
+        isinstance(request_interval_seconds, bool)
+        or not isinstance(request_interval_seconds, (int, float))
+        or request_interval_seconds < 0
+    ):
+        raise ValueError("request_interval_seconds must be non-negative")
+
+    client = session or requests
+    headers = {"apiKey": api_key} if api_key else {}
+    results: dict[str, dict[str, Any]] = {}
+    start_index = 0
+    request_count = 0
+    results_per_page = 1000
+
+    while True:
+        if request_count:
+            time.sleep(request_interval_seconds)
+
+        response = client.get(
+            url,
+            params={
+                "keywordSearch": keyword.strip(),
+                "resultsPerPage": results_per_page,
+                "startIndex": start_index,
+            },
+            headers=headers,
+            timeout=timeout,
+        )
+        request_count += 1
+        response.raise_for_status()
+
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise ValueError("NVD CPE response is not valid JSON") from exc
+
+        if not isinstance(payload, dict):
+            raise ValueError("NVD CPE response must be a JSON object")
+
+        products = payload.get("products")
+        total_results = payload.get("totalResults")
+
+        if not isinstance(products, list):
+            raise ValueError("NVD CPE response has no valid products list")
+
+        if (
+            isinstance(total_results, bool)
+            or not isinstance(total_results, int)
+            or total_results < 0
+        ):
+            raise ValueError("NVD CPE response has invalid totalResults")
+
+        for index, entry in enumerate(products):
+            if not isinstance(entry, dict):
+                raise ValueError(f"Invalid CPE entry at index {index}")
+
+            cpe = entry.get("cpe")
+            if not isinstance(cpe, dict):
+                raise ValueError(f"CPE entry {index} has no valid cpe object")
+
+            cpe_name = cpe.get("cpeName")
+            if not isinstance(cpe_name, str):
+                raise ValueError(f"CPE entry {index} has no cpeName")
+
+            _validate_cpe_name(cpe_name)
+
+            results[cpe_name] = {
+                "cpe_name": cpe_name,
+                "deprecated": cpe.get("deprecated", False),
+                "titles": cpe.get("titles", []),
+                "refs": cpe.get("refs", []),
+                "created": cpe.get("created"),
+                "last_modified": cpe.get("lastModified"),
+            }
+
+        start_index += len(products)
+
+        if start_index >= total_results or not products:
+            break
+
+    return results

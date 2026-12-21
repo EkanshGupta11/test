@@ -6,7 +6,9 @@ import requests
 
 from vpe.feeds.config import load_feed_config
 from vpe.feeds.nvd import (
+    fetch_nvd_cpe_dictionary,
     fetch_nvd_cves,
+    fetch_nvd_cves_by_cpe,
     load_nvd_snapshot,
     save_nvd_snapshot,
 )
@@ -253,3 +255,130 @@ def test_http_errors_are_propagated():
             ["CVE-2021-44228"],
             session=ErrorSession(),
         )
+
+
+def test_fetch_nvd_cves_by_cpe():
+    cpe_name = "cpe:2.3:o:microsoft:windows_server_2019:2019:*:*:*:*:*:*:*"
+    record = make_nvd_record()
+    record["cve"]["configurations"] = [
+        {
+            "operator": "OR",
+            "nodes": [
+                {
+                    "cpeMatch": [
+                        {
+                            "vulnerable": True,
+                            "criteria": cpe_name,
+                        }
+                    ]
+                }
+            ],
+        }
+    ]
+
+    session = FakeSession(
+        [
+            FakeResponse(
+                {
+                    "totalResults": 1,
+                    "vulnerabilities": [record],
+                }
+            )
+        ]
+    )
+
+    results = fetch_nvd_cves_by_cpe(
+        [cpe_name],
+        session=session,
+        request_interval_seconds=0,
+    )
+
+    assert "CVE-2021-44228" in results
+    assert results["CVE-2021-44228"]["configurations"] == record["cve"]["configurations"]
+    assert session.requests[0]["params"]["cpeName"] == cpe_name
+    assert session.requests[0]["url"].endswith("?isVulnerable")
+    assert "isVulnerable" not in session.requests[0]["params"]
+
+
+def test_fetch_nvd_cves_by_cpe_paginates():
+    cpe_name = "cpe:2.3:o:microsoft:windows_server_2019:2019:*:*:*:*:*:*:*"
+
+    session = FakeSession(
+        [
+            FakeResponse(
+                {
+                    "totalResults": 2,
+                    "vulnerabilities": [make_nvd_record("CVE-2021-44228")],
+                }
+            ),
+            FakeResponse(
+                {
+                    "totalResults": 2,
+                    "vulnerabilities": [make_nvd_record("CVE-2020-0001")],
+                }
+            ),
+        ]
+    )
+
+    results = fetch_nvd_cves_by_cpe(
+        [cpe_name],
+        session=session,
+        request_interval_seconds=0,
+    )
+
+    assert set(results) == {"CVE-2021-44228", "CVE-2020-0001"}
+    assert len(session.requests) == 2
+    assert session.requests[0]["params"]["startIndex"] == 0
+    assert session.requests[1]["params"]["startIndex"] == 1
+
+
+def test_fetch_nvd_cves_by_cpe_rejects_invalid_name():
+    with pytest.raises(ValueError, match="Invalid or incomplete CPE"):
+        fetch_nvd_cves_by_cpe(
+            ["not-a-cpe"],
+            request_interval_seconds=0,
+        )
+
+
+def test_fetch_nvd_cves_by_cpe_rejects_empty_list():
+    with pytest.raises(ValueError, match="At least one CPE name"):
+        fetch_nvd_cves_by_cpe([])
+
+
+def test_fetch_nvd_cpe_dictionary():
+    cpe_name = "cpe:2.3:o:microsoft:windows_server_2019:2019:*:*:*:*:*:*:*"
+
+    session = FakeSession(
+        [
+            FakeResponse(
+                {
+                    "totalResults": 1,
+                    "products": [
+                        {
+                            "cpe": {
+                                "cpeName": cpe_name,
+                                "deprecated": False,
+                                "titles": [
+                                    {
+                                        "title": "Microsoft Windows Server 2019",
+                                        "lang": "en",
+                                    }
+                                ],
+                            }
+                        }
+                    ],
+                }
+            )
+        ]
+    )
+
+    results = fetch_nvd_cpe_dictionary(
+        "Microsoft Windows Server",
+        session=session,
+        request_interval_seconds=0,
+    )
+
+    assert cpe_name in results
+    assert results[cpe_name]["deprecated"] is False
+    assert session.requests[0]["params"]["keywordSearch"] == ("Microsoft Windows Server")
+    assert session.requests[0]["params"]["startIndex"] == 0

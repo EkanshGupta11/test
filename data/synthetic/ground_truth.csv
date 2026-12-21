@@ -1,0 +1,9 @@
+scenario_id,scenario_name,asset_id,cve_id,expected_tier,expected_action,notes
+S1,Internet-facing KEV gateway,ASSET000008,CVE-2023-20198,P1,Patch immediately,Cisco IOS XE 17.6.5 gateway; Web UI enabled; security SMU not installed; KEV-listed vulnerability.
+S2,High CVSS but very low EPSS,ASSET000013,CVE-2026-44631,Lower than CVSS-only baseline,Deprioritise relative to CVSS-only ranking,CVSS 9.8; EPSS 0.00504; isolated low-criticality host.
+S3,"Medium CVSS, high EPSS and KEV",ASSET000006,CVE-2026-42897,High priority,Prioritise despite medium CVSS,CVSS 6.1; EPSS 0.77892; confirmed KEV; critical on-premises Exchange Server 2019.
+S4,Unpatchable legacy PLC,ASSET000037,CVE-2022-38465,Mitigate,Mitigate with compensating controls; do not patch now,S7-1200 firmware V4.4.0; vulnerable firmware threshold is below V4.5.0.
+S5,Corporate-reachable HMI with vendor access,ASSET000024,CVE-2026-59241,P1/P2,Elevate due to corporate reachability and vendor remote access,Vulnerable WinCC 7.5 HMI.
+S6,Network-exploitable safety-system vulnerability,ASSET000056,CVE-2022-30315,At least P2,Escalate with safety caution,Critical Safety Manager vulnerability via unauthenticated Safety Builder protocol.
+S7,Single CVE affecting 100+ assets,ALL,CVE-2024-38474,Aggregate priority,Prioritise one coordinated remediation campaign,This CVE affects 176 assets; one action yields broad risk reduction.
+S8,Missing criticality and exposure,ASSET000001,CVE-2022-39429,Defaults applied and flagged,Apply documented defaults and flag missing data,"criticality_score, criticality_level and exposure_score are intentionally null."

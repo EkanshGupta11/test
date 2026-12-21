@@ -1,0 +1,217 @@
+# Week 3 Synthetic Dataset Profile
+
+## Dataset
+- **assets:** 1000
+- **findings:** 23046
+- **unique_asset_cve_pairs:** 23046
+- **unique_cves:** 388
+- **ground_truth_scenarios:** 8
+
+## Assets
+- **total:** 1000
+- **by_class:**
+  - IT: 600
+  - OT: 400
+- **by_type:**
+  - IT: 600
+  - OT: 400
+- **by_asset_type:**
+  - Database: 67
+  - Engineering workstation: 42
+  - Gateway: 1
+  - HMI: 57
+  - Historian: 34
+  - Industrial switch: 18
+  - Network device: 65
+  - PLC: 106
+  - RTU: 61
+  - SCADA server: 59
+  - Safety system: 23
+  - Server: 300
+  - Web app: 136
+  - Workstation: 31
+- **by_sector:**
+  - banking: 500
+  - power_utility: 500
+- **by_site:**
+  - BK-001: 100
+  - BK-002: 100
+  - BK-003: 100
+  - BK-004: 100
+  - BK-005: 100
+  - PU-001: 100
+  - PU-002: 100
+  - PU-003: 100
+  - PU-004: 100
+  - PU-005: 100
+- **by_zone:**
+  - Purdue Level 1 - Segmented Cell/Area: 1
+  - control_zone: 98
+  - corporate: 173
+  - data_centre: 134
+  - dmz: 206
+  - internet_edge: 87
+  - operations_zone: 103
+  - safety_zone: 98
+  - site_business_zone: 15
+  - supervisory_zone: 85
+- **by_purdue_level:**
+  - 0: 98
+  - 1: 99
+  - 2: 85
+  - 3: 103
+  - 4: 323
+  - 5: 292
+- **by_criticality_level:**
+  - 1: 9
+  - 2: 107
+  - 3: 247
+  - 4: 330
+  - 5: 306
+  - MISSING: 1
+- **by_product:**
+  - AVEVA | PI System | 2021: 20
+  - AVEVA | PI System | 2023: 14
+  - Apache | HTTP Server | 2.4.55: 65
+  - Apache | HTTP Server | 2.4.58: 65
+  - Canonical | Ubuntu Server | 20.04: 72
+  - Canonical | Ubuntu Server | 22.04: 78
+  - Canonical | Ubuntu Server | 24.04: 67
+  - Cisco | IOS XE | 17.12: 22
+  - Cisco | IOS XE | 17.6: 17
+  - Cisco | IOS XE | 17.6.5: 1
+  - Cisco | IOS XE | 17.9: 26
+  - Cisco | Industrial Ethernet Switch | IE-2000: 6
+  - Cisco | Industrial Ethernet Switch | IE-4000: 12
+  - Honeywell | Safety Manager | Rxxxx: 23
+  - Microsoft | Exchange Server | 2019: 1
+  - Microsoft | Windows 11 | 22H2: 7
+  - Microsoft | Windows 11 | 23H2: 10
+  - Microsoft | Windows 11 | 24H2: 14
+  - Microsoft | Windows Server | 2016: 29
+  - Microsoft | Windows Server | 2019: 23
+  - Microsoft | Windows Server | 2022: 30
+  - Oracle | Oracle Database | 19c: 45
+  - Oracle | Oracle Database | 21c: 22
+  - Schneider Electric | EcoStruxure | 2020: 31
+  - Schneider Electric | EcoStruxure | 2022: 28
+  - Schneider Electric | Modicon | M340: 28
+  - Schneider Electric | Modicon | M580: 33
+  - Siemens | SIMATIC S7 | S7-1200: 41
+  - Siemens | SIMATIC S7 | S7-1500: 37
+  - Siemens | SIMATIC S7 | S7-300: 28
+  - Siemens | SIMATIC WinCC | 7.5: 29
+  - Siemens | SIMATIC WinCC | 8.0: 28
+  - Siemens | TIA Portal | V17: 13
+  - Siemens | TIA Portal | V18: 19
+  - Siemens | TIA Portal | V19: 10
+  - WordPress | WordPress | 6.8.5: 2
+  - WordPress | WordPress | 6.9.4: 2
+  - WordPress | WordPress | 7.0.1: 2
+- **by_firmware:**
+  - Honeywell | Safety Manager | Rxxxx | R152.2: 1
+  - Schneider Electric | Modicon | M340 | SV3.20: 8
+  - Schneider Electric | Modicon | M340 | SV3.49: 10
+  - Schneider Electric | Modicon | M340 | SV3.50: 2
+  - Schneider Electric | Modicon | M340 | SV3.60: 8
+  - Schneider Electric | Modicon | M580 | SV4.00: 11
+  - Schneider Electric | Modicon | M580 | SV4.09: 8
+  - Schneider Electric | Modicon | M580 | SV4.21: 8
+  - Schneider Electric | Modicon | M580 | SV4.30: 6
+  - Siemens | SIMATIC S7 | S7-1200 | V2.0.1: 15
+  - Siemens | SIMATIC S7 | S7-1200 | V2.0.2: 8
+  - Siemens | SIMATIC S7 | S7-1200 | V2.0.3: 17
+  - Siemens | SIMATIC S7 | S7-1200 | V4.4.0: 1
+- **safety_critical:** 57
+- **missing_criticality_score:** 1
+- **missing_exposure_score:** 1
+
+## Network Architecture
+- **purdue_levels_present:** [0, 1, 2, 3, 4, 5]
+- **purdue_levels_missing_from_0_to_5:** []
+- **dmz_asset_count:** 206
+- **internet_or_edge_zone_asset_count:** 87
+
+## Ot Patchability
+- **ot_assets:** 400
+- **patchable:** 194
+- **not_patchable:** 206
+- **patchability_missing:** 0
+- **planned_outage_or_shutdown:** 126
+- **maintenance_windows:**
+  - annual_shutdown: 1
+  - monthly_maintenance: 141
+  - planned_outage: 125
+  - quarterly_maintenance: 133
+- **patchability_status:**
+  - Needs vendor approval: 62
+  - No (end-of-life): 71
+  - Only at planned outage: 73
+  - Yes: 194
+- **assets_with_next_maintenance_window:** 400
+
+## Cve Mix And Threat Intelligence
+- **unique_cves:** 388
+- **kev_cves:** 10
+- **kev_cve_share:** 0.02577319587628866
+- **kev_findings:** 680
+- **kev_finding_share:** 0.029506204981341665
+- **high_cvss_at_least_9_low_epss_below_0_01:** 7
+- **medium_cvss_6_x_high_epss_at_least_0_10:** 2
+- **old_cves_before_2015:** 1
+- **legacy_cves_before_2020:** 10
+- **recent_cves_2024_onward:** 84
+- **cve_id_year_old_before_2015:** 1
+- **cve_id_year_recent_2024_onward:** 70
+- **ot_findings:** 425
+- **unique_cves_on_ot_assets:** 11
+- **cvss_distribution_by_unique_cve:**
+  - CRITICAL (9.0–10.0): 26
+  - HIGH (7.0–8.9): 136
+  - LOW (<4.0): 25
+  - MEDIUM (4.0–6.9): 201
+- **epss_distribution_by_unique_cve:**
+  - 0.00–<0.01: 127
+  - 0.01–<0.10: 228
+  - 0.10–<0.50: 12
+  - 0.50–1.00: 21
+- **epss_distribution_by_finding:**
+  - 0.00–<0.01: 8897
+  - 0.01–<0.10: 12586
+  - 0.10–<0.50: 629
+  - 0.50–1.00: 934
+- **metadata_coverage:**
+  - unique_cves: 388
+  - nvd_available: 388
+  - cvss_available: 388
+  - epss_available: 388
+  - published_date_available: 388
+  - published_date_missing: 0
+
+## Finding Concentration
+- **assets_with_findings:** 621
+- **assets_without_findings:** 379
+- **median_findings_per_asset:** 1
+- **p90_findings_per_asset:** 72
+- **maximum_findings_on_one_asset:** 267
+- **top_10_percent_asset_finding_share:** 0.8319
+- **gini_coefficient:** 0.8721
+
+## Checks
+- **at_least_1000_assets:** True
+- **at_least_20000_findings:** True
+- **at_least_two_sectors:** True
+- **multiple_sites:** True
+- **purdue_levels_0_to_5_present:** True
+- **dmz_present:** True
+- **internet_or_edge_zone_present:** True
+- **all_ot_assets_have_maintenance_windows:** True
+- **all_ot_assets_have_next_maintenance_window:** True
+- **all_assets_have_class_and_granular_type:** True
+- **all_assets_have_patchability_status:** True
+- **modicon_firmware_versions_present:** True
+- **eight_ground_truth_scenarios:** True
+- **all_scenario_ids_present:** True
+- **unique_asset_cve_pairs:** True
+- **all_findings_reference_known_assets:** True
+- **all_cve_ids_well_formed:** True

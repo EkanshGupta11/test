@@ -1,0 +1,473 @@
+dataset:
+  seed: 20261219
+  asset_count: 1000
+  output_directory: data/synthetic
+  assets_filename: assets.csv
+sectors:
+  power_utility:
+    site_names:
+    - North Generation Station
+    - South Generation Station
+    - East Transmission Station
+    - West Distribution Station
+    - Central Grid Control
+    asset_counts_per_site:
+      IT: 20
+      OT: 80
+  banking:
+    site_names:
+    - Primary Data Centre
+    - Secondary Data Centre
+    - Mumbai Branch
+    - Delhi Branch
+    - Bengaluru Branch
+    asset_counts_per_site:
+      IT: 100
+      OT: 0
+generation:
+  asset_id_prefix: ASSET
+  default_maintenance_window: null
+  criticality_scores:
+    1: 0.2
+    2: 0.4
+    3: 0.6
+    4: 0.8
+    5: 1.0
+  purdue_zone_map:
+    0: safety_zone
+    1: control_zone
+    2: supervisory_zone
+    3: operations_zone
+    4: site_business_zone
+    5: enterprise_zone
+  maintenance_windows:
+  - planned_outage
+  - monthly_maintenance
+  - quarterly_maintenance
+asset_profiles:
+  IT:
+  - name: Windows Server
+    weight: 15
+    vendor: Microsoft
+    product: Windows Server
+    versions:
+    - '2016'
+    - '2019'
+    - '2022'
+    operating_systems:
+    - Windows Server
+    zones:
+    - corporate
+    - data_centre
+    - dmz
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    purdue_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.3
+    - 0.5
+    - 0.7
+    - 0.9
+    internet_exposed_probability: 0.1
+    reachable_from_corporate_it_probability: 0.9
+    remote_access_enabled_probability: 0.35
+    patching_feasible_probability: 0.9
+    safety_critical_probability: 0.0
+  - name: Linux Server
+    weight: 40
+    vendor: Canonical
+    product: Ubuntu Server
+    versions:
+    - '20.04'
+    - '22.04'
+    - '24.04'
+    operating_systems:
+    - Ubuntu Linux
+    zones:
+    - corporate
+    - data_centre
+    - dmz
+    criticality_levels:
+    - 2
+    - 3
+    - 4
+    - 5
+    purdue_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    internet_exposed_probability: 0.08
+    reachable_from_corporate_it_probability: 0.9
+    remote_access_enabled_probability: 0.4
+    patching_feasible_probability: 0.95
+    safety_critical_probability: 0.0
+  - name: Database Server
+    weight: 10
+    vendor: Oracle
+    product: Oracle Database
+    versions:
+    - 19c
+    - 21c
+    operating_systems:
+    - Linux
+    - Windows Server
+    zones:
+    - data_centre
+    - corporate
+    criticality_levels:
+    - 4
+    - 5
+    purdue_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.2
+    - 0.4
+    - 0.6
+    internet_exposed_probability: 0.02
+    reachable_from_corporate_it_probability: 0.8
+    remote_access_enabled_probability: 0.2
+    patching_feasible_probability: 0.85
+    safety_critical_probability: 0.0
+  - name: Network Device
+    weight: 10
+    vendor: Cisco
+    product: IOS XE
+    versions:
+    - '17.6'
+    - '17.9'
+    - '17.12'
+    operating_systems:
+    - Cisco IOS XE
+    zones:
+    - corporate
+    - dmz
+    - internet_edge
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    purdue_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    internet_exposed_probability: 0.2
+    reachable_from_corporate_it_probability: 0.95
+    remote_access_enabled_probability: 0.5
+    patching_feasible_probability: 0.8
+    safety_critical_probability: 0.0
+  - name: Web Application
+    weight: 20
+    vendor: Apache
+    product: HTTP Server
+    versions:
+    - 2.4.55
+    - 2.4.58
+    operating_systems:
+    - Linux
+    zones:
+    - dmz
+    - internet_edge
+    criticality_levels:
+    - 2
+    - 3
+    - 4
+    purdue_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.5
+    - 0.7
+    - 0.9
+    - 1.0
+    internet_exposed_probability: 0.75
+    reachable_from_corporate_it_probability: 0.95
+    remote_access_enabled_probability: 0.3
+    patching_feasible_probability: 0.95
+    safety_critical_probability: 0.0
+  - name: Workstation
+    weight: 4
+    vendor: Microsoft
+    product: Windows 11
+    versions:
+    - 22H2
+    - 23H2
+    - 24H2
+    operating_systems:
+    - Windows 11
+    zones:
+    - corporate
+    criticality_levels:
+    - 1
+    - 2
+    - 3
+    purdue_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 1.0
+    remote_access_enabled_probability: 0.15
+    patching_feasible_probability: 0.98
+    safety_critical_probability: 0.0
+  - name: WordPress Web Application
+    weight: 1
+    vendor: WordPress
+    product: WordPress
+    versions:
+    - 6.8.5
+    - 6.9.4
+    - 7.0.1
+    operating_systems: []
+    purdue_levels:
+    - 4
+    - 5
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    exposure_scores:
+    - 0.6
+    - 0.8
+    - 1.0
+    internet_exposed_probability: 0.7
+    reachable_from_corporate_it_probability: 0.8
+    remote_access_enabled_probability: 0.2
+    patching_feasible_probability: 0.95
+    safety_critical_probability: 0.0
+    zones:
+    - dmz
+    - internet_edge
+  OT:
+  - name: PLC
+    weight: 25
+    vendor: Siemens
+    product: SIMATIC S7
+    versions:
+    - S7-1200
+    - S7-1500
+    - S7-300
+    operating_systems: []
+    purdue_levels:
+    - 0
+    - 1
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    exposure_scores:
+    - 0.1
+    - 0.2
+    - 0.4
+    - 0.6
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.05
+    remote_access_enabled_probability: 0.1
+    patching_feasible_probability: 0.35
+    safety_critical_probability: 0.15
+    firmware_versions:
+      S7-1200:
+      - V2.0.1
+      - V2.0.2
+      - V2.0.3
+  - name: RTU
+    weight: 15
+    vendor: Schneider Electric
+    product: Modicon
+    versions:
+    - M340
+    - M580
+    operating_systems: []
+    purdue_levels:
+    - 0
+    - 1
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    exposure_scores:
+    - 0.1
+    - 0.2
+    - 0.4
+    - 0.6
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.1
+    remote_access_enabled_probability: 0.15
+    patching_feasible_probability: 0.4
+    safety_critical_probability: 0.1
+    firmware_versions:
+      M340:
+      - SV3.20
+      - SV3.49
+      - SV3.50
+      - SV3.60
+      M580:
+      - SV4.00
+      - SV4.09
+      - SV4.21
+      - SV4.30
+  - name: HMI
+    weight: 15
+    vendor: Siemens
+    product: SIMATIC WinCC
+    versions:
+    - '7.5'
+    - '8.0'
+    operating_systems:
+    - Windows
+    purdue_levels:
+    - 2
+    - 3
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    exposure_scores:
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.3
+    remote_access_enabled_probability: 0.35
+    patching_feasible_probability: 0.65
+    safety_critical_probability: 0.1
+  - name: SCADA Server
+    weight: 15
+    vendor: Schneider Electric
+    product: EcoStruxure
+    versions:
+    - '2020'
+    - '2022'
+    operating_systems:
+    - Windows Server
+    purdue_levels:
+    - 2
+    - 3
+    criticality_levels:
+    - 4
+    - 5
+    exposure_scores:
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.25
+    remote_access_enabled_probability: 0.3
+    patching_feasible_probability: 0.6
+    safety_critical_probability: 0.1
+  - name: Historian
+    weight: 10
+    vendor: AVEVA
+    product: PI System
+    versions:
+    - '2021'
+    - '2023'
+    operating_systems:
+    - Windows Server
+    purdue_levels:
+    - 3
+    - 4
+    criticality_levels:
+    - 3
+    - 4
+    - 5
+    exposure_scores:
+    - 0.2
+    - 0.4
+    - 0.6
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.4
+    remote_access_enabled_probability: 0.25
+    patching_feasible_probability: 0.7
+    safety_critical_probability: 0.0
+  - name: Engineering Workstation
+    weight: 10
+    vendor: Siemens
+    product: TIA Portal
+    versions:
+    - V17
+    - V18
+    - V19
+    operating_systems:
+    - Windows 10
+    - Windows 11
+    purdue_levels:
+    - 2
+    - 3
+    criticality_levels:
+    - 3
+    - 4
+    exposure_scores:
+    - 0.2
+    - 0.4
+    - 0.6
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.3
+    remote_access_enabled_probability: 0.4
+    patching_feasible_probability: 0.75
+    safety_critical_probability: 0.05
+  - name: Industrial Switch
+    weight: 5
+    vendor: Cisco
+    product: Industrial Ethernet Switch
+    versions:
+    - IE-2000
+    - IE-4000
+    operating_systems: []
+    purdue_levels:
+    - 1
+    - 2
+    - 3
+    criticality_levels:
+    - 2
+    - 3
+    - 4
+    exposure_scores:
+    - 0.1
+    - 0.2
+    - 0.4
+    - 0.6
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.15
+    remote_access_enabled_probability: 0.1
+    patching_feasible_probability: 0.8
+    safety_critical_probability: 0.0
+  - name: Safety Controller
+    weight: 5
+    vendor: Honeywell
+    product: Safety Manager
+    versions:
+    - Rxxxx
+    operating_systems: []
+    purdue_levels:
+    - 0
+    - 1
+    criticality_levels:
+    - 5
+    exposure_scores:
+    - 0.1
+    - 0.2
+    - 0.3
+    internet_exposed_probability: 0.0
+    reachable_from_corporate_it_probability: 0.02
+    remote_access_enabled_probability: 0.02
+    patching_feasible_probability: 0.15
+    safety_critical_probability: 1.0
