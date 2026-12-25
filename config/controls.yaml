@@ -1,20 +1,494 @@
-﻿controls:
-  - id: network_segmentation
-    name: Network segmentation
-    applicable_to: [IT, OT]
+# Compensating control catalogue (minimum 30 controls)
+# Spec Section 10. Each control: ID, name, description, applicable asset types,
+# vulnerability traits, effort, operational risk, risk-reduction factor, framework refs.
 
-  - id: access_restriction
-    name: Restrict network access
-    applicable_to: [IT, OT]
+version: "1.0.0"
 
-  - id: monitoring
-    name: Enhanced monitoring
-    applicable_to: [IT, OT]
+controls:
+  # --- Network ---
+  - id: NET-SEG-01
+    name: Move asset behind firewall / dedicated zone
+    description: Relocate the asset into a segmented network zone with restricted ingress.
+    category: Network
+    applicable_asset_types: [Server, Workstation, Database, Web app, PLC, RTU, HMI, SCADA server, Historian, Engineering workstation, Safety system, Industrial switch, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network, Access Control]
+    protocols: []
+    effort: 3
+    operational_risk: 2
+    risk_reduction_factor: 0.55
+    owner_role: Network / OT Architect
+    cautions: "Requires change window; may affect inter-zone communications."
+    framework_refs: ["IEC 62443-3-3 SR 5.1", "NIST SP 800-82r3 6.2"]
 
-  - id: virtual_patching
-    name: Virtual patching
-    applicable_to: [IT, OT]
+  - id: NET-ACL-01
+    name: Restrict allowed IPs and ports (ACL)
+    description: Apply host or zone ACLs limiting source IPs and destination ports to the minimum required.
+    category: Network
+    applicable_asset_types: [Server, Workstation, Database, Web app, PLC, RTU, HMI, SCADA server, Historian, Engineering workstation, Industrial switch, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network, Access Control]
+    protocols: [modbus, dnp3, s7, opcua, http, https, smb]
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.45
+    owner_role: Network Engineer
+    cautions: "Validate required traffic before applying; monitor for false blocks."
+    framework_refs: ["IEC 62443-3-3 SR 5.2", "NIST SP 800-53 SC-7"]
 
-  - id: isolation
-    name: Asset isolation
-    applicable_to: [IT, OT]
+  - id: NET-BLOCK-01
+    name: Block vulnerable port or protocol at zone boundary
+    description: Deny the specific vulnerable service port or industrial protocol at the firewall or zone conduit.
+    category: Network
+    applicable_asset_types: [Server, PLC, RTU, HMI, SCADA server, Historian, Industrial switch, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network]
+    protocols: [modbus, dnp3, s7, opcua, http, smb, rdp]
+    effort: 2
+    operational_risk: 2
+    risk_reduction_factor: 0.50
+    owner_role: Network / OT Engineer
+    cautions: "Confirm process impact; some OT protocols are required for operations."
+    framework_refs: ["IEC 62443-3-3 SR 5.1", "NIST SP 800-82r3"]
+
+  - id: NET-DEEXPOSE-01
+    name: Remove internet exposure
+    description: Remove public IP / NAT / reverse-proxy exposure so the asset is no longer internet-reachable.
+    category: Network
+    applicable_asset_types: [Server, Web app, Gateway, Network device, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Network, Exposure]
+    protocols: [http, https]
+    effort: 3
+    operational_risk: 2
+    risk_reduction_factor: 0.70
+    owner_role: Network Architect
+    cautions: "May break external integrations; provide alternative secure access path."
+    framework_refs: ["NIST SP 800-53 SC-7", "CISA BOD 23-02"]
+
+  - id: NET-DIODE-01
+    name: Unidirectional gateway / data diode
+    description: Insert a unidirectional gateway so data flows only outbound from the critical zone.
+    category: Network
+    applicable_asset_types: [SCADA server, Historian, Safety system, Gateway]
+    applicable_asset_classes: [OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Network]
+    protocols: []
+    effort: 5
+    operational_risk: 3
+    risk_reduction_factor: 0.80
+    owner_role: OT Architect
+    cautions: "High cost; requires engineering design and process owner approval."
+    framework_refs: ["IEC 62443-3-3 SR 5.1", "NIST SP 800-82r3"]
+
+  # --- Virtual patching ---
+  - id: VP-IDS-01
+    name: IDS/IPS signature for the CVE
+    description: Deploy network or host IDS/IPS rule that detects or blocks known exploit traffic for the CVE.
+    category: Virtual patching
+    applicable_asset_types: [Server, Workstation, Database, Web app, Network device, PLC, RTU, HMI, SCADA server, Historian, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network, Input Validation, Code Execution]
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.40
+    owner_role: SOC / OT Security
+    cautions: "Signature quality varies; tune to reduce false positives on OT traffic."
+    framework_refs: ["NIST SP 800-53 SI-4", "IEC 62443-3-3 SR 3.1"]
+
+  - id: VP-WAF-01
+    name: WAF rule for web-facing CVE
+    description: Add a Web Application Firewall rule or virtual patch for the specific web vulnerability.
+    category: Virtual patching
+    applicable_asset_types: [Web app, Server]
+    applicable_asset_classes: [IT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Injection, XSS, Access Control]
+    protocols: [http, https]
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.50
+    owner_role: AppSec / Network
+    cautions: "Test against legitimate application traffic."
+    framework_refs: ["NIST SP 800-53 SC-7", "OWASP"]
+
+  - id: VP-DPI-01
+    name: Industrial protocol deep packet inspection
+    description: Enable DPI / function-code filtering for Modbus, DNP3, S7, OPC UA to block malicious commands.
+    category: Virtual patching
+    applicable_asset_types: [PLC, RTU, HMI, SCADA server, Industrial switch, Gateway]
+    applicable_asset_classes: [OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network, Input Validation]
+    protocols: [modbus, dnp3, s7, opcua]
+    effort: 3
+    operational_risk: 2
+    risk_reduction_factor: 0.45
+    owner_role: OT Security Engineer
+    cautions: "Must not interfere with legitimate control traffic; stage in monitoring mode first."
+    framework_refs: ["IEC 62443-3-3 SR 3.1", "NIST SP 800-82r3"]
+
+  # --- Host hardening ---
+  - id: HOST-DISABLE-01
+    name: Disable vulnerable service or feature
+    description: Turn off the unused or vulnerable service, protocol, or feature on the host.
+    category: Host hardening
+    applicable_asset_types: [Server, Workstation, Database, Web app, HMI, Engineering workstation, Gateway, Network device, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, LOCAL, ADJACENT_NETWORK]
+    cwe_classes: [Configuration, Access Control]
+    protocols: []
+    effort: 2
+    operational_risk: 2
+    risk_reduction_factor: 0.60
+    owner_role: System Owner
+    cautions: "Confirm service is not required for operations before disabling."
+    framework_refs: ["NIST SP 800-53 CM-7", "IEC 62443-3-3 SR 7.7"]
+
+  - id: HOST-ALLOWLIST-01
+    name: Application allowlisting
+    description: Restrict execution to approved binaries via allowlisting (e.g. AppLocker, industrial equivalent).
+    category: Host hardening
+    applicable_asset_types: [Server, Workstation, HMI, Engineering workstation, SCADA server]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [LOCAL, NETWORK]
+    cwe_classes: [Code Execution]
+    protocols: []
+    effort: 4
+    operational_risk: 2
+    risk_reduction_factor: 0.55
+    owner_role: System Owner / OT Engineer
+    cautions: "Maintenance and vendor tools must be included in the allowlist."
+    framework_refs: ["NIST SP 800-53 CM-7(5)", "IEC 62443-3-3 SR 2.3"]
+
+  - id: HOST-USB-01
+    name: Restrict or disable USB / removable media
+    description: Disable or tightly control USB and removable-media ports to reduce malware introduction.
+    category: Host hardening
+    applicable_asset_types: [Workstation, HMI, Engineering workstation, SCADA server, Server]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [PHYSICAL, LOCAL]
+    cwe_classes: [Physical Access]
+    protocols: []
+    effort: 2
+    operational_risk: 2
+    risk_reduction_factor: 0.35
+    owner_role: System Owner
+    cautions: "Provide controlled exception process for legitimate media use."
+    framework_refs: ["NIST SP 800-53 MP-7", "IEC 62443-3-3 SR 3.2"]
+
+  - id: HOST-CREDS-01
+    name: Change default credentials / enforce strong auth
+    description: Replace default or weak credentials and enforce unique strong passwords or certificates.
+    category: Host hardening
+    applicable_asset_types: [Server, Workstation, PLC, RTU, HMI, SCADA server, Historian, Network device, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, LOCAL]
+    cwe_classes: [Authentication, Access Control]
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.50
+    owner_role: System Owner
+    cautions: "Document new credentials in secure vault; avoid shared accounts."
+    framework_refs: ["NIST SP 800-53 IA-5", "IEC 62443-3-3 SR 1.1"]
+
+  - id: HOST-RUNMODE-01
+    name: Set controller to RUN / read-only mode
+    description: Place PLC/RTU in RUN mode or equivalent to prevent unauthorized logic changes.
+    category: Host hardening
+    applicable_asset_types: [PLC, RTU, Safety system]
+    applicable_asset_classes: [OT]
+    attack_vectors: [NETWORK, LOCAL]
+    cwe_classes: [Configuration, Access Control]
+    protocols: [s7, modbus]
+    effort: 1
+    operational_risk: 1
+    risk_reduction_factor: 0.40
+    owner_role: OT Engineer
+    cautions: "Ensure engineering access path remains available under supervision."
+    framework_refs: ["IEC 62443-3-3 SR 7.6", "NIST SP 800-82r3"]
+
+  # --- Access ---
+  - id: ACC-JUMP-01
+    name: Jump host with MFA for remote access
+    description: Require all remote administrative access via a hardened jump host with multi-factor authentication.
+    category: Access
+    applicable_asset_types: [Server, Workstation, HMI, Engineering workstation, SCADA server, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Authentication, Access Control]
+    protocols: [rdp, ssh, vnc]
+    effort: 3
+    operational_risk: 1
+    risk_reduction_factor: 0.50
+    owner_role: Identity / OT Security
+    cautions: "Vendor support sessions must also go through the jump host."
+    framework_refs: ["NIST SP 800-53 AC-17", "IEC 62443-3-3 SR 1.1"]
+
+  - id: ACC-VENDOR-01
+    name: Disable unsupervised vendor remote access
+    description: Disable persistent vendor remote-access tunnels; enable only under supervised, time-limited sessions.
+    category: Access
+    applicable_asset_types: [PLC, RTU, HMI, SCADA server, Engineering workstation, Gateway]
+    applicable_asset_classes: [OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Access Control]
+    protocols: []
+    effort: 2
+    operational_risk: 2
+    risk_reduction_factor: 0.55
+    owner_role: OT Security / Asset Owner
+    cautions: "Coordinate with vendors so emergency support remains possible."
+    framework_refs: ["IEC 62443-2-1", "NIST SP 800-82r3 6.2.3"]
+
+  - id: ACC-LEAST-01
+    name: Least-privilege accounts
+    description: Remove unnecessary privileges; separate operator and engineering roles.
+    category: Access
+    applicable_asset_types: [Server, Workstation, HMI, Engineering workstation, SCADA server, Database, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [LOCAL, NETWORK]
+    cwe_classes: [Access Control, Privilege Escalation]
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.35
+    owner_role: System Owner / IAM
+    cautions: "Verify operators retain required operational rights."
+    framework_refs: ["NIST SP 800-53 AC-6", "IEC 62443-3-3 SR 2.1"]
+
+  # --- Monitoring ---
+  - id: MON-LOG-01
+    name: Enhanced logging and central collection
+    description: Enable detailed security logging and forward to a central SIEM or OT monitoring system.
+    category: Monitoring
+    applicable_asset_types: [Server, Workstation, Database, Web app, PLC, RTU, HMI, SCADA server, Historian, Network device, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, LOCAL]
+    cwe_classes: []
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.25
+    owner_role: SOC / OT Security
+    cautions: "Storage and retention must be planned; do not flood OT networks."
+    framework_refs: ["NIST SP 800-53 AU-2", "IEC 62443-3-3 SR 2.8"]
+
+  - id: MON-PASSIVE-01
+    name: Passive OT network monitoring with exploit detection
+    description: Deploy passive monitoring with rules for known exploit behaviour on industrial protocols.
+    category: Monitoring
+    applicable_asset_types: [PLC, RTU, HMI, SCADA server, Historian, Industrial switch, Gateway]
+    applicable_asset_classes: [OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network]
+    protocols: [modbus, dnp3, s7, opcua]
+    effort: 3
+    operational_risk: 1
+    risk_reduction_factor: 0.30
+    owner_role: OT Security
+    cautions: "SPAN/TAP placement must not affect process network latency."
+    framework_refs: ["NIST SP 800-82r3", "IEC 62443-3-3 SR 3.1"]
+
+  - id: MON-CFG-01
+    name: Alerting for configuration changes
+    description: Alert on unexpected configuration, firmware, or logic changes on critical assets.
+    category: Monitoring
+    applicable_asset_types: [PLC, RTU, HMI, SCADA server, Safety system, Network device, Gateway]
+    applicable_asset_classes: [OT, IT]
+    attack_vectors: [NETWORK, LOCAL]
+    cwe_classes: [Configuration]
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.25
+    owner_role: OT Security / System Owner
+    cautions: "Baseline legitimate change windows to reduce noise."
+    framework_refs: ["NIST SP 800-53 CM-3", "IEC 62443-3-3 SR 7.6"]
+
+  # --- Resilience ---
+  - id: RES-BACKUP-01
+    name: Verified offline backup of configurations and logic
+    description: Maintain tested offline backups of PLC logic, HMI projects, and system configs.
+    category: Resilience
+    applicable_asset_types: [PLC, RTU, HMI, SCADA server, Historian, Safety system, Engineering workstation]
+    applicable_asset_classes: [OT]
+    attack_vectors: []
+    cwe_classes: []
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.20
+    owner_role: OT Engineer / Asset Owner
+    cautions: "Test restore procedures periodically; store offline and access-controlled."
+    framework_refs: ["NIST SP 800-53 CP-9", "IEC 62443-2-1"]
+
+  - id: RES-RECOVERY-01
+    name: Tested recovery procedure
+    description: Document and periodically test recovery from known-good backups after compromise.
+    category: Resilience
+    applicable_asset_types: [Server, PLC, RTU, HMI, SCADA server, Safety system, Database]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: []
+    cwe_classes: []
+    protocols: []
+    effort: 3
+    operational_risk: 1
+    risk_reduction_factor: 0.20
+    owner_role: Asset Owner
+    cautions: "Recovery tests must not impact production; use staging where possible."
+    framework_refs: ["NIST SP 800-53 CP-10", "IEC 62443-2-1"]
+
+  - id: RES-SPARE-01
+    name: Spare hardware for critical controllers
+    description: Keep configured spare hardware for safety and critical process controllers.
+    category: Resilience
+    applicable_asset_types: [PLC, RTU, Safety system]
+    applicable_asset_classes: [OT]
+    attack_vectors: []
+    cwe_classes: []
+    protocols: []
+    effort: 4
+    operational_risk: 1
+    risk_reduction_factor: 0.15
+    owner_role: Asset Owner / Maintenance
+    cautions: "Spares must be kept at same or newer secure firmware revision."
+    framework_refs: ["NIST SP 800-82r3", "IEC 62443-2-1"]
+
+  # --- Process ---
+  - id: PROC-ACCEPT-01
+    name: Time-bound risk acceptance with owner sign-off
+    description: Formally accept residual risk for a defined period with asset-owner and security approval.
+    category: Process
+    applicable_asset_types: [Server, Workstation, Database, Web app, PLC, RTU, HMI, SCADA server, Historian, Engineering workstation, Safety system, Industrial switch, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: []
+    cwe_classes: []
+    protocols: []
+    effort: 1
+    operational_risk: 1
+    risk_reduction_factor: 0.05
+    owner_role: Asset Owner / CISO
+    cautions: "Must include review date; does not reduce technical risk, only formalises acceptance."
+    framework_refs: ["NIST SP 800-30", "ISO 27005"]
+
+  - id: PROC-RETIRE-01
+    name: Scheduled retirement / replacement of EOL assets
+    description: Plan and fund replacement of end-of-life systems that cannot be patched.
+    category: Process
+    applicable_asset_types: [Server, Workstation, PLC, RTU, HMI, SCADA server, Network device, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: []
+    cwe_classes: []
+    protocols: []
+    effort: 5
+    operational_risk: 3
+    risk_reduction_factor: 0.90
+    owner_role: Asset Owner / Plant Manager
+    cautions: "Long lead times; interim compensating controls required."
+    framework_refs: ["NIST SP 800-40", "IEC 62443-2-1"]
+
+  # --- Additional practical controls ---
+  - id: NET-VPN-01
+    name: Require VPN with MFA for all remote management
+    description: All remote management traffic must traverse an organisational VPN with MFA.
+    category: Access
+    applicable_asset_types: [Server, Workstation, HMI, Engineering workstation, Gateway, Network device]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Authentication]
+    protocols: [rdp, ssh]
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.40
+    owner_role: Network / Identity
+    cautions: "Ensure OT remote paths are explicitly designed, not ad-hoc."
+    framework_refs: ["NIST SP 800-53 AC-17", "IEC 62443-3-3 SR 1.13"]
+
+  - id: HOST-PATCH-STAGE-01
+    name: Stage patch in non-production / test bed
+    description: Apply and validate the vendor patch in a representative test environment before production.
+    category: Process
+    applicable_asset_types: [Server, PLC, RTU, HMI, SCADA server, Safety system, Engineering workstation]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: []
+    cwe_classes: []
+    protocols: []
+    effort: 3
+    operational_risk: 1
+    risk_reduction_factor: 0.10
+    owner_role: OT Engineer / System Owner
+    cautions: "Mandatory for safety-impacting assets before any production change."
+    framework_refs: ["IEC 62443-2-3", "NIST SP 800-40"]
+
+  - id: NET-MICROSEG-01
+    name: Micro-segmentation of critical OT cells
+    description: Segment individual process cells so compromise of one does not freely reach others.
+    category: Network
+    applicable_asset_types: [PLC, RTU, HMI, SCADA server, Industrial switch]
+    applicable_asset_classes: [OT]
+    attack_vectors: [NETWORK, ADJACENT_NETWORK]
+    cwe_classes: [Network]
+    protocols: []
+    effort: 4
+    operational_risk: 3
+    risk_reduction_factor: 0.50
+    owner_role: OT Architect
+    cautions: "Requires detailed traffic mapping; high operational risk if misconfigured."
+    framework_refs: ["IEC 62443-3-3 SR 5.1", "NIST SP 800-82r3"]
+
+  - id: VP-HOSTFW-01
+    name: Host-based firewall restricting management ports
+    description: Enable host firewall to allow management only from approved jump hosts.
+    category: Virtual patching
+    applicable_asset_types: [Server, Workstation, HMI, Engineering workstation, SCADA server, Gateway]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Network, Access Control]
+    protocols: [rdp, ssh, https]
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.40
+    owner_role: System Owner
+    cautions: "Do not lock out legitimate management paths."
+    framework_refs: ["NIST SP 800-53 SC-7", "IEC 62443-3-3 SR 5.2"]
+
+  - id: MON-KEV-01
+    name: Prioritised alerting for KEV-related activity
+    description: Add high-priority SIEM/OT detection use-cases for KEV CVEs present in the environment.
+    category: Monitoring
+    applicable_asset_types: [Server, Workstation, Database, Web app, PLC, RTU, HMI, SCADA server, Gateway, other]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK, LOCAL]
+    cwe_classes: []
+    protocols: []
+    effort: 2
+    operational_risk: 1
+    risk_reduction_factor: 0.20
+    owner_role: SOC
+    cautions: "Requires continuous KEV feed integration."
+    framework_refs: ["CISA BOD 22-01", "NIST SP 800-53 SI-4"]
+
+  - id: HOST-HARDEN-WEB-01
+    name: Harden web UI / disable unnecessary web services
+    description: Disable unused web management interfaces or place them behind authentication and TLS.
+    category: Host hardening
+    applicable_asset_types: [Network device, Gateway, HMI, SCADA server, PLC, Server]
+    applicable_asset_classes: [IT, OT]
+    attack_vectors: [NETWORK]
+    cwe_classes: [Exposure, Authentication]
+    protocols: [http, https]
+    effort: 2
+    operational_risk: 2
+    risk_reduction_factor: 0.55
+    owner_role: System Owner / Network
+    cautions: "Verify management access still works via approved path."
+    framework_refs: ["NIST SP 800-53 CM-7", "CISA guidance on management interfaces"]

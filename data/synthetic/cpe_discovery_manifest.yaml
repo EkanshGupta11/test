@@ -1,0 +1,24 @@
+description: Five original Ubuntu and Apache NVD CPE discovery targets. Results are
+  review candidates, not approved mappings.
+target_count: 5
+targets:
+- vendor: Canonical
+  product: Ubuntu Server
+  version: '20.04'
+  cpe: cpe:2.3:o:canonical:ubuntu_linux:20.04:*:*:*:*:*:*:*
+- vendor: Canonical
+  product: Ubuntu Server
+  version: '22.04'
+  cpe: cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*
+- vendor: Canonical
+  product: Ubuntu Server
+  version: '24.04'
+  cpe: cpe:2.3:o:canonical:ubuntu_linux:24.04:*:*:*:lts:*:*:*
+- vendor: Apache
+  product: HTTP Server
+  version: 2.4.55
+  cpe: cpe:2.3:a:apache:http_server:2.4.55:*:*:*:*:*:*:*
+- vendor: Apache
+  product: HTTP Server
+  version: 2.4.58
+  cpe: cpe:2.3:a:apache:http_server:2.4.58:*:*:*:*:*:*:*

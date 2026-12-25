@@ -1,0 +1,16 @@
+{
+  "target_cpes": [
+    "cpe:2.3:o:canonical:ubuntu_linux:20.04:*:*:*:*:*:*:*",
+    "cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*",
+    "cpe:2.3:o:canonical:ubuntu_linux:24.04:*:*:*:lts:*:*:*",
+    "cpe:2.3:a:apache:http_server:2.4.55:*:*:*:*:*:*:*",
+    "cpe:2.3:a:apache:http_server:2.4.58:*:*:*:*:*:*:*"
+  ],
+  "completed_cpes": [
+    "cpe:2.3:a:apache:http_server:2.4.55:*:*:*:*:*:*:*",
+    "cpe:2.3:a:apache:http_server:2.4.58:*:*:*:*:*:*:*",
+    "cpe:2.3:o:canonical:ubuntu_linux:20.04:*:*:*:*:*:*:*",
+    "cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*",
+    "cpe:2.3:o:canonical:ubuntu_linux:24.04:*:*:*:lts:*:*:*"
+  ]
+}

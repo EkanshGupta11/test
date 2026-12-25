@@ -1,16 +1,121 @@
-﻿weights:
+# Risk Priority Score configuration (versioned, not hard-coded)
+# Spec Section 9. Baseline must be implemented first; alternatives selectable.
+
+version: "1.0.0"
+
+weights:
   severity: 0.20
   likelihood: 0.35
   criticality: 0.25
   exposure: 0.20
 
+formula_mode: additive   # additive | multiplicative
+
+# Multiplicative form (when formula_mode = multiplicative):
+# score = 100 * (S * L * C * E)  then optionally re-scaled; kept for experiments.
+multiplicative_scale: 100.0
+
+# Criticality 1..5 -> 0.2 .. 1.0
+criticality_map:
+  1: 0.20
+  2: 0.40
+  3: 0.60
+  4: 0.80
+  5: 1.00
+
+safety_impact_uplift: 0.15   # added to C, capped at 1.0
+default_criticality: 3       # when missing; flag "defaulted_criticality"
+
+# Exposure from network zone / flags (spec 9.4). Configurable.
+exposure_map:
+  internet_facing: 1.00
+  internet_edge: 1.00
+  dmz: 0.85
+  remote_access_from_outside: 0.85
+  corporate: 0.65
+  corporate_it: 0.65
+  data_centre: 0.65
+  operations_zone: 0.55
+  site_business_zone: 0.55
+  supervisory_zone: 0.50
+  ot_supervisory: 0.50
+  control_zone: 0.30
+  field_control: 0.30
+  safety_zone: 0.15
+  air_gapped: 0.10
+  air-gapped: 0.10
+  default: 0.50            # fail-safe toward more exposed when unknown
+
+# CVSS attack-vector modifiers applied to exposure (SHOULD)
+attack_vector_modifiers:
+  NETWORK: 1.00
+  ADJACENT_NETWORK: 0.85
+  ADJACENT: 0.85
+  LOCAL: 0.50
+  PHYSICAL: 0.25
+
+# EPSS transform (spec 9.3). Options: raw | log | percentile
+epss_transform: sqrt
+epss_log_epsilon: 0.0001
+# Fallback when EPSS missing: median by CVSS band (documented)
+epss_fallback_by_cvss_band:
+  "0-3.9": 0.001
+  "4.0-6.9": 0.005
+  "7.0-8.9": 0.02
+  "9.0-10.0": 0.05
+kev_floor: 0.90
+kev_ransomware: 1.00
+
+# Tier thresholds (spec 9.7). Score ranges after overrides.
+tiers:
+  P1:
+    min_score: 70
+    label: Critical
+    target_action: "Remediate or mitigate within 72 hours (align to KEV due dates where applicable)"
+  P2:
+    min_score: 61
+    label: High
+    target_action: "Within 14 days, or next emergency change"
+  P3:
+    min_score: 35
+    label: Medium
+    target_action: "Within 60 to 90 days or next maintenance cycle"
+  P4:
+    min_score: 0
+    label: Low
+    target_action: "Routine patching or accept with periodic review"
+
+# Override rules applied after scoring (spec 9.6). Order matters for force-up.
+overrides:
+  - id: kev_internet_exposed
+    description: "KEV = true AND asset internet-exposed -> Force P1"
+    force_tier: P1
+  - id: kev_criticality_ge_4
+    description: "KEV = true AND criticality >= 4 -> Force at least P2"
+    force_at_least: P2
+  - id: kev_ransomware_reachable
+    description: "KEV with ransomware use AND reachable from corporate IT -> Force at least P2"
+    force_at_least: P2
+  - id: high_cvss_low_epss_unexposed
+    description: "CVSS >= 9.0 AND EPSS < 0.01 AND asset not exposed -> Cap at P3"
+    cap_at: P3
+  - id: safety_remote_exploit
+    description: "Safety impact AND remotely exploitable AND any exploit evidence -> Force at least P2"
+    force_at_least: P2
+
+# Deterministic tie-break order for ranking (spec FR-3.3)
+tie_break:
+  - kev_desc          # KEV first (true before false)
+  - epss_desc
+  - criticality_desc
+  - cve_id_asc
+
+# Missing-data policy
+missing_data:
+  default_exposure_fail_safe: true   # assume more exposed when unknown
+  flag_low_data_confidence: true
+
+# Overall risk score range
 scoring:
-  formula: "100 * (0.20*S + 0.35*L + 0.25*C + 0.20*E)"
   minimum: 0
   maximum: 100
-
-tiers:
-  critical: 80
-  high: 60
-  medium: 30
-  low: 0

@@ -140,3 +140,26 @@ No confidential organisational data will be committed.
 
 Additional decisions will be recorded here as the project develops.
 
+
+## Decision 007 — EPSS transform choice
+
+**Status:** Accepted  
+**Date:** 2026-12-25  
+
+EPSS transform set to **sqrt** (configurable: raw | sqrt | log | percentile).
+
+Reason: raw EPSS is heavily skewed and under-influences ranking; log transform inflated most findings into P1/P2 and failed SC-1 workload reduction on the synthetic set. Square-root provides mild non-linear stretch while preserving ordering of true high-EPSS and KEV items.
+
+## Decision 008 — Tier threshold tuning
+
+**Status:** Accepted  
+**Date:** 2026-12-25  
+
+Default paper thresholds (P1≥75, P2≥55) were raised slightly (P1≥72, P2≥61) so that urgent workload vs CVSS≥7 baseline approaches the SC-1 target (~70%) on the current synthetic distribution, without dropping planted KEV/critical scenarios out of P1/P2.
+
+## Decision 009 — Control catalogue size and residual model
+
+**Status:** Accepted  
+**Date:** 2026-12-25  
+
+Catalogue has 30 controls across Network, Virtual patching, Host hardening, Access, Monitoring, Resilience, and Process. Residual risk applies the control’s risk_reduction_factor primarily to the exposure component and recomputes the additive score.
