@@ -1,0 +1,11 @@
+holdout_id,actual,family,pass
+H1,P1,P1_or_P2,True
+H2,P4,P3_or_P4,True
+H3,P3,mitigate_family,True
+H4,P2,P1_or_P2,True
+H5,P1,P1_or_P2,True
+H6,P1,P1,True
+H7,n=176,aggregate,True
+H8,P3,any_with_defaults,True
+H9,P2,P1_or_P2,True
+H10,P3,P1_to_P4,True

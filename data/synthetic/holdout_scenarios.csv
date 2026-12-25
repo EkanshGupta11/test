@@ -1,0 +1,11 @@
+holdout_id,description,asset_id,cve_id,expected_tier_family,notes
+H1,KEV on critical corporate server not in original planted set,ASSET000002,CVE-2024-38475,P1_or_P2,Should remain high priority if KEV and criticality high
+H2,Low EPSS high CVSS isolated host deprioritisation,ASSET000013,CVE-2026-44631,P3_or_P4,Same family as S2 — stability check
+H3,Unpatchable OT mitigate path,ASSET000037,CVE-2022-38465,mitigate_family,S4 stability — tier may be P2-P3 but path is Mitigate
+H4,Safety system remote exploit,ASSET000056,CVE-2022-30315,P1_or_P2,S6 stability
+H5,Medium CVSS KEV elevated,ASSET000006,CVE-2026-42897,P1_or_P2,S3 stability
+H6,Internet gateway KEV,ASSET000008,CVE-2023-20198,P1,S1 stability
+H7,Wide CVE aggregate still high impact,ALL,CVE-2024-38474,aggregate,S7 stability — many assets
+H8,Missing criticality defaults flagged,ASSET000001,CVE-2022-39429,any_with_defaults,S8 stability
+H9,Reachable HMI elevated exposure,ASSET000024,CVE-2026-59241,P1_or_P2,S5 stability
+H10,Random mid-tier finding remains scored,ASSET000100,CVE-2023-25690,P1_to_P4,Existence and explanation completeness

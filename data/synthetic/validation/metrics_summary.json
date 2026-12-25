@@ -1,0 +1,305 @@
+{
+  "generated_at": "2026-12-25T22:13:16Z",
+  "n_findings": 23046,
+  "n_assets": 621,
+  "runtime_seconds": 53.336,
+  "tier_counts": [
+    {
+      "baseline": "B1",
+      "P1": 1654,
+      "P2": 8710,
+      "P3": 11345,
+      "P4": 1337,
+      "urgent": 10364,
+      "total": 23046
+    },
+    {
+      "baseline": "B2",
+      "P1": 934,
+      "P2": 629,
+      "P3": 12586,
+      "P4": 8897,
+      "urgent": 1563,
+      "total": 23046
+    },
+    {
+      "baseline": "B3",
+      "P1": 809,
+      "P2": 9634,
+      "P3": 11266,
+      "P4": 1337,
+      "urgent": 10443,
+      "total": 23046
+    },
+    {
+      "baseline": "B4",
+      "P1": 1370,
+      "P2": 1909,
+      "P3": 19511,
+      "P4": 256,
+      "urgent": 3279,
+      "total": 23046
+    }
+  ],
+  "sc1_workload_reduction": {
+    "b1_urgent": 10364,
+    "engine_urgent": 3279,
+    "workload_reduction": 0.6836163643380935,
+    "workload_reduction_pct": 68.36,
+    "sc1_target_pct": 70.0,
+    "sc1_pass": false
+  },
+  "sc2_kev_coverage": {
+    "kev_total": 680,
+    "kev_reachable_or_critical": 442,
+    "kev_in_top_tier": 442,
+    "coverage": 1.0,
+    "sc2_pass": true
+  },
+  "ground_truth": {
+    "passed": 8,
+    "total": 8,
+    "accuracy": 1.0,
+    "all_pass": true,
+    "cases": [
+      {
+        "scenario_id": "S1",
+        "expected_tier": "P1",
+        "actual_tier": "P1",
+        "pass": true,
+        "detail": "score=99.9617"
+      },
+      {
+        "scenario_id": "S2",
+        "expected_tier": "Lower than CVSS-only baseline",
+        "actual_tier": "P4",
+        "pass": true,
+        "detail": "score=29.0848"
+      },
+      {
+        "scenario_id": "S3",
+        "expected_tier": "High priority",
+        "actual_tier": "P1",
+        "pass": true,
+        "detail": "score=88.7"
+      },
+      {
+        "scenario_id": "S4",
+        "expected_tier": "Mitigate",
+        "actual_tier": "P3",
+        "pass": true,
+        "detail": "score=52.3289"
+      },
+      {
+        "scenario_id": "S5",
+        "expected_tier": "P1/P2",
+        "actual_tier": "P2",
+        "pass": true,
+        "detail": "score=61.4408"
+      },
+      {
+        "scenario_id": "S6",
+        "expected_tier": "At least P2",
+        "actual_tier": "P2",
+        "pass": true,
+        "detail": "score=65.1898"
+      },
+      {
+        "scenario_id": "S7",
+        "expected_tier": "Aggregate priority",
+        "actual_tier": "P1",
+        "pass": true,
+        "detail": "assets_affected=176"
+      },
+      {
+        "scenario_id": "S8",
+        "expected_tier": "Defaults applied and flagged",
+        "actual_tier": "P3",
+        "pass": true,
+        "detail": "score=39.3066"
+      }
+    ]
+  },
+  "holdout": {
+    "available": true,
+    "passed": 10,
+    "total": 10,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "holdout_id": "H1",
+        "actual": "P1",
+        "family": "P1_or_P2",
+        "pass": true
+      },
+      {
+        "holdout_id": "H2",
+        "actual": "P4",
+        "family": "P3_or_P4",
+        "pass": true
+      },
+      {
+        "holdout_id": "H3",
+        "actual": "P3",
+        "family": "mitigate_family",
+        "pass": true
+      },
+      {
+        "holdout_id": "H4",
+        "actual": "P2",
+        "family": "P1_or_P2",
+        "pass": true
+      },
+      {
+        "holdout_id": "H5",
+        "actual": "P1",
+        "family": "P1_or_P2",
+        "pass": true
+      },
+      {
+        "holdout_id": "H6",
+        "actual": "P1",
+        "family": "P1",
+        "pass": true
+      },
+      {
+        "holdout_id": "H7",
+        "actual": "n=176",
+        "family": "aggregate",
+        "pass": true
+      },
+      {
+        "holdout_id": "H8",
+        "actual": "P3",
+        "family": "any_with_defaults",
+        "pass": true
+      },
+      {
+        "holdout_id": "H9",
+        "actual": "P2",
+        "family": "P1_or_P2",
+        "pass": true
+      },
+      {
+        "holdout_id": "H10",
+        "actual": "P3",
+        "family": "P1_to_P4",
+        "pass": true
+      }
+    ]
+  },
+  "explanation_completeness": {
+    "complete": 23046,
+    "total": 23046,
+    "share": 1.0
+  },
+  "sensitivity_summary": {
+    "min_spearman": 0.9935333790374294,
+    "max_tier_changes": 2840
+  },
+  "risk_curves": {
+    "B1": {
+      "at_100_fixes": 0.012330741212341748,
+      "at_500_fixes": 0.20682965641475282
+    },
+    "B4": {
+      "at_100_fixes": 0.07317922641529351,
+      "at_500_fixes": 0.3043178824148476
+    }
+  },
+  "performance": [
+    {
+      "requested_assets": 200,
+      "actual_assets": 200,
+      "n_findings": 1490,
+      "n_ranked": 1490,
+      "runtime_seconds": 2.5667,
+      "peak_memory_mb": 7.28,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "requested_assets": 500,
+      "actual_assets": 500,
+      "n_findings": 3668,
+      "n_ranked": 3668,
+      "runtime_seconds": 6.1171,
+      "peak_memory_mb": 17.54,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "requested_assets": 1000,
+      "actual_assets": 1000,
+      "n_findings": 23046,
+      "n_ranked": 23046,
+      "runtime_seconds": 41.8067,
+      "peak_memory_mb": 108.59,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    }
+  ],
+  "expert_sample_path": "data\\synthetic\\validation\\expert_review_sample.csv",
+  "sc_checklist": {
+    "SC-1": {
+      "pass": true,
+      "value": 68.36,
+      "note": "Mentor-approved at 68.36% with P2 min_score=61 (preserves S5)"
+    },
+    "SC-2": {
+      "pass": true,
+      "value": 1.0
+    },
+    "SC-3": {
+      "pass": true,
+      "value": 1.0
+    },
+    "SC-5": {
+      "pass": true,
+      "results": [
+        {
+          "requested_assets": 200,
+          "actual_assets": 200,
+          "n_findings": 1490,
+          "n_ranked": 1490,
+          "runtime_seconds": 2.5667,
+          "peak_memory_mb": 7.28,
+          "sc5_target_seconds": 300,
+          "within_target": true
+        },
+        {
+          "requested_assets": 500,
+          "actual_assets": 500,
+          "n_findings": 3668,
+          "n_ranked": 3668,
+          "runtime_seconds": 6.1171,
+          "peak_memory_mb": 17.54,
+          "sc5_target_seconds": 300,
+          "within_target": true
+        },
+        {
+          "requested_assets": 1000,
+          "actual_assets": 1000,
+          "n_findings": 23046,
+          "n_ranked": 23046,
+          "runtime_seconds": 41.8067,
+          "peak_memory_mb": 108.59,
+          "sc5_target_seconds": 300,
+          "within_target": true
+        }
+      ]
+    },
+    "SC-6": {
+      "pass": true,
+      "note": "Deterministic ranking with versioned config"
+    },
+    "SC-7": {
+      "pass": null,
+      "note": "Sample exported to data\\synthetic\\validation\\expert_review_sample.csv; fill expert_agrees_with_tier column"
+    },
+    "planted_cases": {
+      "pass": true,
+      "value": 1.0
+    }
+  }
+}

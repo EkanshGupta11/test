@@ -296,7 +296,36 @@ The repository structure and initial configuration are being established. Data i
 
 
 
-\## Contributors
+\## Project Status
+
+Core pipeline is implemented and tested:
+
+| Area | Status |
+|------|--------|
+| Offline feeds (NVD / EPSS / KEV) + enrichment | Done |
+| Synthetic IT/OT dataset + 8 planted scenarios | Done |
+| Scoring, tiers, overrides, explanations | Done |
+| Compensating controls + residual risk | Done |
+| REST API + Streamlit dashboard + exports | Done |
+| Validation baselines B1–B4 + metrics | Done (`make validate`) |
+| Docker Compose offline demo | Skeleton present |
+| Expert review (SC-7) | Open |
+
+### Quick commands
+
+```bash
+export PYTHONPATH=src
+make score          # ranked list
+make exports        # CSV/JSON/HTML
+make validate       # baselines, SC metrics, validation report
+make test           # unit tests
+make run-api        # http://localhost:8000
+make run-ui         # http://localhost:8501
+```
+
+Validation artefacts land in `data/synthetic/validation/` and `docs/validation-report.md`.
+
+## Contributors
 
 
 

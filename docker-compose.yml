@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    command: ["python", "-m", "uvicorn", "vpe.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      - PYTHONPATH=/app/src
+
+  ui:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    command: ["python", "-m", "streamlit", "run", "src/vpe/ui/dashboard.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    environment:
+      - PYTHONPATH=/app/src
+    depends_on:
+      - api

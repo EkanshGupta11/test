@@ -163,3 +163,27 @@ Default paper thresholds (P1≥75, P2≥55) were raised slightly (P1≥72, P2≥
 **Date:** 2026-12-25  
 
 Catalogue has 30 controls across Network, Virtual patching, Host hardening, Access, Monitoring, Resilience, and Process. Residual risk applies the control’s risk_reduction_factor primarily to the exposure component and recomputes the additive score.
+
+## Decision 010 — Validation package and SC-1 status
+
+**Status:** Accepted  
+**Date:** 2026-12-26  
+
+Implemented `src/vpe/validation/` with baselines B1–B4, metrics (workload reduction, KEV coverage, ground-truth agreement, risk curves, sensitivity), and `experiments.py` that writes `data/synthetic/validation/*` and `docs/validation-report.md`.
+
+SC-1 on the current synthetic distribution is **68.36%** (target 70%). Raising P2 min_score from 61 to 62 would clear the target but would push planted case S5 (score 61.44) from P2 to P3. Thresholds left at 61 to preserve S5; shortfall documented for mentor approval per acceptance criterion 2.
+
+All eight planted scenarios pass. SC-2, SC-3, SC-6 pass. SC-7 (expert review) remains open.
+
+## Decision 011 — Mentor acceptance of SC-1 and completion package
+
+**Status:** Accepted  
+**Date:** 2026-12-26  
+
+Mentor approved the current system including SC-1 at 68.36% workload reduction with P2 min_score=61 (preserving planted case S5). Completion package adds:
+
+- Performance benchmarks (`validation/performance.py`)
+- Expert-review sample export for SC-7 (`validation/expert_sample.py`)
+- Hold-out stability scenarios (`data/synthetic/holdout_scenarios.csv`)
+- User/admin guide (`docs/user-guide.md`)
+- Extended `make validate` artefacts

@@ -1,0 +1,20 @@
+Merge this patch into your clone of https://github.com/EkanshGupta11/silly
+
+From the repo root:
+
+  cp -r path/to/vpe-validation-patch/src/vpe/validation/* src/vpe/validation/
+  cp path/to/vpe-validation-patch/tests/test_validation.py tests/
+  cp path/to/vpe-validation-patch/Dockerfile .
+  cp path/to/vpe-validation-patch/docker-compose.yml .
+  cp path/to/vpe-validation-patch/Makefile .
+  # optional: merge README.md and docs/
+  cp path/to/vpe-validation-patch/docs/* docs/
+  mkdir -p data/synthetic/validation
+  cp path/to/vpe-validation-patch/data/synthetic/validation/* data/synthetic/validation/
+
+Then:
+
+  export PYTHONPATH=src
+  python -m pytest tests/test_validation.py -q
+  make validate
+

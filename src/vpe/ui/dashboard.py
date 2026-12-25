@@ -79,7 +79,7 @@ def main() -> None:
         st.subheader("IT vs OT")
         st.write(summary["it_ot_split"])
         st.subheader("Top 10 risks")
-        st.dataframe(pd.DataFrame(summary["top_10"]), use_container_width=True)
+        st.dataframe(pd.DataFrame(summary["top_10"]), width="stretch")
 
     elif page == "Ranked list":
         tiers = st.multiselect("Tier filter", ["P1", "P2", "P3", "P4"], default=["P1", "P2"])
@@ -107,7 +107,7 @@ def main() -> None:
             ]
             if c in df.columns
         ]
-        st.dataframe(df[cols].head(500), use_container_width=True, height=500)
+        st.dataframe(df[cols].head(500), width="stretch", height=500)
 
     elif page == "Finding detail":
         ids = ranked["finding_id"].astype(str).tolist()
@@ -137,7 +137,7 @@ def main() -> None:
                     if c in sub.columns
                 ]
             ],
-            use_container_width=True,
+            width="stretch",
         )
 
     elif page == "Control plan":

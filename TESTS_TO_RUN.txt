@@ -1,0 +1,55 @@
+============================================================
+TEST COMMANDS — run from repo root: vuln-prioritiser
+Windows PowerShell, venv already activated
+============================================================
+
+# 0) Install (once)
+python -m pip install -e ".[dev]"
+
+# 1) Full unit test suite (expect 158+ passed)
+python -m pytest -v
+
+# 2) Validation unit tests only
+python -m pytest tests/test_validation.py -v
+
+# 3) Scoring + controls + validation
+python -m pytest tests/test_scoring.py tests/test_controls.py tests/test_validation.py -v
+
+# 4) Coverage on core modules
+python -m pytest tests/test_scoring.py tests/test_controls.py tests/test_validation.py --cov=vpe.scoring --cov=vpe.controls --cov=vpe.validation --cov-report=term-missing
+
+# 5) Lint
+python -m ruff check .
+
+# 6) Re-score sample data
+python -m vpe.scoring.cli
+
+# 7) Full validation experiment (baselines, SC metrics, perf, expert sample)
+python -m vpe.validation.experiments
+
+# 8) API smoke
+python -m uvicorn vpe.api.main:app --host 127.0.0.1 --port 8000
+# then in browser or another terminal:
+#   http://127.0.0.1:8000/health
+#   http://127.0.0.1:8000/summary
+#   http://127.0.0.1:8000/docs
+
+# 9) Dashboard smoke
+python -m streamlit run src/vpe/ui/dashboard.py --server.port 8501
+# open http://127.0.0.1:8501
+
+# 10) Optional Docker
+# docker compose up --build
+
+# 11) Expert review (SC-7 human step)
+# Open: data/synthetic/validation/expert_review_sample.csv
+# Fill column expert_agrees_with_tier (yes/no) for all 50 rows
+
+============================================================
+PASS CRITERIA
+============================================================
+- pytest: all green
+- experiments: planted 8/8, holdout 10/10, SC-2/3 pass
+- SC-1 mentor-approved
+- API /health returns ok
+- Dashboard loads ranked list without error

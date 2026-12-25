@@ -1,0 +1,9 @@
+scenario_id,expected_tier,actual_tier,pass,detail
+S1,P1,P1,True,score=99.9617
+S2,Lower than CVSS-only baseline,P4,True,score=29.0848
+S3,High priority,P1,True,score=88.7
+S4,Mitigate,P3,True,score=52.3289
+S5,P1/P2,P2,True,score=61.4408
+S6,At least P2,P2,True,score=65.1898
+S7,Aggregate priority,P1,True,assets_affected=176
+S8,Defaults applied and flagged,P3,True,score=39.3066
