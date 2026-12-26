@@ -1,36 +1,73 @@
 {
-  "note": "Timed on available synthetic inventory (~1000 assets). SC-5 full target is 10k assets / 100k findings under 5 minutes (excluding feed download).",
+  "note": "Subset timings use the native synthetic inventory. Scaled timings tile that inventory to approximate SC-5 (10k assets / 100k findings under 5 minutes, excluding feed download).",
   "results": [
     {
+      "mode": "subset",
       "requested_assets": 200,
       "actual_assets": 200,
       "n_findings": 1490,
       "n_ranked": 1490,
-      "runtime_seconds": 2.5667,
-      "peak_memory_mb": 7.28,
+      "runtime_seconds": 2.4727,
+      "peak_memory_mb": 7.27,
       "sc5_target_seconds": 300,
       "within_target": true
     },
     {
+      "mode": "subset",
       "requested_assets": 500,
       "actual_assets": 500,
       "n_findings": 3668,
       "n_ranked": 3668,
-      "runtime_seconds": 6.1171,
-      "peak_memory_mb": 17.54,
+      "runtime_seconds": 6.9702,
+      "peak_memory_mb": 17.53,
       "sc5_target_seconds": 300,
       "within_target": true
     },
     {
+      "mode": "subset",
       "requested_assets": 1000,
       "actual_assets": 1000,
       "n_findings": 23046,
       "n_ranked": 23046,
-      "runtime_seconds": 41.8067,
-      "peak_memory_mb": 108.59,
+      "runtime_seconds": 40.6052,
+      "peak_memory_mb": 108.58,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "mode": "scaled",
+      "requested_assets": 2000,
+      "actual_assets": 2000,
+      "n_findings": 20000,
+      "n_ranked": 20000,
+      "runtime_seconds": 35.2593,
+      "peak_memory_mb": 94.56,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "mode": "scaled",
+      "requested_assets": 5000,
+      "actual_assets": 5000,
+      "n_findings": 50000,
+      "n_ranked": 50000,
+      "runtime_seconds": 93.4391,
+      "peak_memory_mb": 236.62,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "mode": "scaled",
+      "requested_assets": 10000,
+      "actual_assets": 10000,
+      "n_findings": 100000,
+      "n_ranked": 100000,
+      "runtime_seconds": 188.3155,
+      "peak_memory_mb": 473.22,
       "sc5_target_seconds": 300,
       "within_target": true
     }
   ],
-  "all_within_5_min": true
+  "all_within_5_min": true,
+  "sc5_full_scale_pass": true
 }

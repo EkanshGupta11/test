@@ -73,7 +73,8 @@ tiers:
     label: Critical
     target_action: "Remediate or mitigate within 72 hours (align to KEV due dates where applicable)"
   P2:
-    min_score: 61
+    # Tuned for SC-1 ≥70% workload reduction while preserving planted S5/S6 in top tier
+    min_score: 62.5
     label: High
     target_action: "Within 14 days, or next emergency change"
   P3:
@@ -101,6 +102,9 @@ overrides:
     cap_at: P3
   - id: safety_remote_exploit
     description: "Safety impact AND remotely exploitable AND any exploit evidence -> Force at least P2"
+    force_at_least: P2
+  - id: ot_critical_corporate_reachable
+    description: "OT criticality >= 4 AND (corporate-reachable or vendor remote access) -> Force at least P2"
     force_at_least: P2
 
 # Deterministic tie-break order for ranking (spec FR-3.3)

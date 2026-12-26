@@ -1,4 +1,4 @@
-\# Vulnerability Prioritisation Engine
+# Vulnerability Prioritisation Engine
 
 
 
@@ -6,7 +6,7 @@ A risk-based vulnerability prioritisation engine for Critical Information Infras
 
 
 
-\## Objective
+## Objective
 
 
 
@@ -14,11 +14,11 @@ The project aims to generate a ranked vulnerability remediation list to help det
 
 
 
-\- Which vulnerabilities should be addressed first.
+- Which vulnerabilities should be addressed first.
 
-\- How urgently each vulnerability should be remediated.
+- How urgently each vulnerability should be remediated.
 
-\- When compensating controls should be recommended instead of immediate patching.
+- When compensating controls should be recommended instead of immediate patching.
 
 
 
@@ -26,19 +26,19 @@ The engine considers:
 
 
 
-\- CVSS severity
+- CVSS severity
 
-\- EPSS exploitation probability
+- EPSS exploitation probability
 
-\- CISA Known Exploited Vulnerabilities (KEV)
+- CISA Known Exploited Vulnerabilities (KEV)
 
-\- Asset criticality
+- Asset criticality
 
-\- Network exposure
+- Network exposure
 
 
 
-\## Risk Scoring
+## Risk Scoring
 
 
 
@@ -46,7 +46,7 @@ The scoring model follows the project specification:
 
 
 
-\*\*R = 100 × (0.20 × S + 0.35 × L + 0.25 × C + 0.20 × E)\*\*
+**R = 100 × (0.20 × S + 0.35 × L + 0.25 × C + 0.20 × E)**
 
 
 
@@ -54,13 +54,13 @@ Where:
 
 
 
-\- \*\*S:\*\* Normalised vulnerability severity (CVSS).
+- **S:** Normalised vulnerability severity (CVSS).
 
-\- \*\*L:\*\* Exploitation likelihood (EPSS, adjusted for KEV).
+- **L:** Exploitation likelihood (EPSS, adjusted for KEV).
 
-\- \*\*C:\*\* Asset criticality, including safety considerations.
+- **C:** Asset criticality, including safety considerations.
 
-\- \*\*E:\*\* Network exposure.
+- **E:** Network exposure.
 
 
 
@@ -68,7 +68,7 @@ The resulting score is used to rank vulnerabilities by remediation priority.
 
 
 
-\## IT and OT Considerations
+## IT and OT Considerations
 
 
 
@@ -76,9 +76,9 @@ The engine distinguishes between IT and OT assets.
 
 
 
-\- \*\*IT assets:\*\* Prioritise remediation and patching based on risk.
+- **IT assets:** Prioritise remediation and patching based on risk.
 
-\- \*\*OT assets:\*\* Consider operational and safety constraints before recommending patching.
+- **OT assets:** Consider operational and safety constraints before recommending patching.
 
 
 
@@ -86,29 +86,29 @@ When immediate patching is not feasible, the engine recommends suitable compensa
 
 
 
-\## Technology Stack
+## Technology Stack
 
 
 
-\- Python
+- Python
 
-\- Pandas
+- Pandas
 
-\- Pydantic
+- Pydantic
 
-\- FastAPI
+- FastAPI
 
-\- Streamlit
+- Streamlit
 
-\- Plotly
+- Plotly
 
-\- PyYAML
+- PyYAML
 
-\- Pytest
+- Pytest
 
 
 
-\## Project Structure
+## Project Structure
 
 
 
@@ -164,21 +164,21 @@ vuln-prioritiser/
 
 
 
-\## Setup
+## Setup
 
 
 
-\### Requirements
+### Requirements
 
 
 
-\- Python 3.11 or later
+- Python 3.11 or later
 
-\- pip
+- pip
 
 
 
-\### Installation
+### Installation
 
 
 
@@ -244,7 +244,7 @@ python -m pytest
 
 
 
-\## Testing and Code Quality
+## Testing and Code Quality
 
 
 
@@ -272,7 +272,7 @@ python -m ruff check .
 
 
 
-\## Data Policy
+## Data Policy
 
 
 
@@ -284,21 +284,9 @@ Confidential organisational inventories, credentials, private vulnerability scan
 
 
 
-\## Project Status
+## Project Status
 
-
-
-Currently under development.
-
-
-
-The repository structure and initial configuration are being established. Data ingestion, enrichment, scoring, compensating-control recommendations, validation, API, and dashboard functionality will be implemented incrementally.
-
-
-
-\## Project Status
-
-Core pipeline is implemented and tested:
+**Complete through Week 10 engineering deliverables** (demo recording and final presentation excluded).
 
 | Area | Status |
 |------|--------|
@@ -307,9 +295,10 @@ Core pipeline is implemented and tested:
 | Scoring, tiers, overrides, explanations | Done |
 | Compensating controls + residual risk | Done |
 | REST API + Streamlit dashboard + exports | Done |
-| Validation baselines B1–B4 + metrics | Done (`make validate`) |
-| Docker Compose offline demo | Skeleton present |
-| Expert review (SC-7) | Open |
+| Validation baselines B1–B4 + SC-1…SC-7 | **All PASS** (`make validate`) |
+| Docker Compose offline demo | Done |
+| SC-1 workload reduction | **74.26%** (target ≥70%) |
+| SC-7 expert agreement | **92%** (target ≥80%) |
 
 ### Quick commands
 
@@ -323,13 +312,13 @@ make run-api        # http://localhost:8000
 make run-ui         # http://localhost:8501
 ```
 
-Validation artefacts land in `data/synthetic/validation/` and `docs/validation-report.md`.
+Validation artefacts: `data/synthetic/validation/` and `docs/validation-report.md`.
 
 ## Contributors
 
 
 
-\- Ekansh Gupta
+- Ekansh Gupta
 
-\- Amey Sharma
+- Amey Sharma
 

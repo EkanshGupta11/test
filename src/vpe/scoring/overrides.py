@@ -91,12 +91,30 @@ def rule_safety_remote_exploit(
     return tier, None
 
 
+def rule_ot_critical_corporate_reachable(
+    tier: str, finding: dict[str, Any], asset: dict[str, Any]
+) -> tuple[str, str | None]:
+    """OT criticality >= 4 with corporate/vendor reachability -> at least P2 (planted S5)."""
+    asset_class = str(asset.get("asset_class") or "").strip().upper()
+    try:
+        crit = int(float(asset.get("criticality") or 0))
+    except (TypeError, ValueError):
+        crit = 0
+    reachable = _as_bool(asset.get("reachable_from_corporate_it")) or _as_bool(
+        asset.get("remote_access_enabled")
+    )
+    if asset_class == "OT" and crit >= 4 and reachable:
+        return tier_at_least(tier, "P2"), "ot_critical_corporate_reachable"
+    return tier, None
+
+
 RULE_FUNCTIONS = [
     rule_kev_internet_exposed,
     rule_kev_criticality_ge_4,
     rule_kev_ransomware_reachable,
     rule_high_cvss_low_epss_unexposed,
     rule_safety_remote_exploit,
+    rule_ot_critical_corporate_reachable,
 ]
 
 

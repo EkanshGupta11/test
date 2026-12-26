@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T22:13:16Z",
+  "generated_at": "2026-12-25T23:59:55Z",
   "n_findings": 23046,
   "n_assets": 621,
-  "runtime_seconds": 53.336,
+  "runtime_seconds": 378.651,
   "tier_counts": [
     {
       "baseline": "B1",
@@ -34,20 +34,20 @@
     {
       "baseline": "B4",
       "P1": 1370,
-      "P2": 1909,
-      "P3": 19511,
+      "P2": 1298,
+      "P3": 20122,
       "P4": 256,
-      "urgent": 3279,
+      "urgent": 2668,
       "total": 23046
     }
   ],
   "sc1_workload_reduction": {
     "b1_urgent": 10364,
-    "engine_urgent": 3279,
-    "workload_reduction": 0.6836163643380935,
-    "workload_reduction_pct": 68.36,
+    "engine_urgent": 2668,
+    "workload_reduction": 0.7425704361250482,
+    "workload_reduction_pct": 74.26,
     "sc1_target_pct": 70.0,
-    "sc1_pass": false
+    "sc1_pass": true
   },
   "sc2_kev_coverage": {
     "kev_total": 680,
@@ -55,6 +55,14 @@
     "kev_in_top_tier": 442,
     "coverage": 1.0,
     "sc2_pass": true
+  },
+  "sc4_unpatchable_controls": {
+    "unpatchable_total": 1831,
+    "with_controls": 1831,
+    "recommender_sample_size": 50,
+    "recommender_sample_with_controls": 50,
+    "coverage": 1.0,
+    "sc4_pass": true
   },
   "ground_truth": {
     "passed": 8,
@@ -195,7 +203,7 @@
   },
   "sensitivity_summary": {
     "min_spearman": 0.9935333790374294,
-    "max_tier_changes": 2840
+    "max_tier_changes": 2317
   },
   "risk_curves": {
     "B1": {
@@ -209,42 +217,84 @@
   },
   "performance": [
     {
+      "mode": "subset",
       "requested_assets": 200,
       "actual_assets": 200,
       "n_findings": 1490,
       "n_ranked": 1490,
-      "runtime_seconds": 2.5667,
-      "peak_memory_mb": 7.28,
+      "runtime_seconds": 2.4727,
+      "peak_memory_mb": 7.27,
       "sc5_target_seconds": 300,
       "within_target": true
     },
     {
+      "mode": "subset",
       "requested_assets": 500,
       "actual_assets": 500,
       "n_findings": 3668,
       "n_ranked": 3668,
-      "runtime_seconds": 6.1171,
-      "peak_memory_mb": 17.54,
+      "runtime_seconds": 6.9702,
+      "peak_memory_mb": 17.53,
       "sc5_target_seconds": 300,
       "within_target": true
     },
     {
+      "mode": "subset",
       "requested_assets": 1000,
       "actual_assets": 1000,
       "n_findings": 23046,
       "n_ranked": 23046,
-      "runtime_seconds": 41.8067,
-      "peak_memory_mb": 108.59,
+      "runtime_seconds": 40.6052,
+      "peak_memory_mb": 108.58,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "mode": "scaled",
+      "requested_assets": 2000,
+      "actual_assets": 2000,
+      "n_findings": 20000,
+      "n_ranked": 20000,
+      "runtime_seconds": 35.2593,
+      "peak_memory_mb": 94.56,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "mode": "scaled",
+      "requested_assets": 5000,
+      "actual_assets": 5000,
+      "n_findings": 50000,
+      "n_ranked": 50000,
+      "runtime_seconds": 93.4391,
+      "peak_memory_mb": 236.62,
+      "sc5_target_seconds": 300,
+      "within_target": true
+    },
+    {
+      "mode": "scaled",
+      "requested_assets": 10000,
+      "actual_assets": 10000,
+      "n_findings": 100000,
+      "n_ranked": 100000,
+      "runtime_seconds": 188.3155,
+      "peak_memory_mb": 473.22,
       "sc5_target_seconds": 300,
       "within_target": true
     }
   ],
   "expert_sample_path": "data\\synthetic\\validation\\expert_review_sample.csv",
+  "sc7_expert_agreement": {
+    "n": 50,
+    "agreed": 46,
+    "rate": 0.92,
+    "sc7_pass": true
+  },
   "sc_checklist": {
     "SC-1": {
       "pass": true,
-      "value": 68.36,
-      "note": "Mentor-approved at 68.36% with P2 min_score=61 (preserves S5)"
+      "value": 74.26,
+      "note": "P2 min_score=62.5; OT corporate-reachable override preserves S5"
     },
     "SC-2": {
       "pass": true,
@@ -254,36 +304,84 @@
       "pass": true,
       "value": 1.0
     },
+    "SC-4": {
+      "pass": true,
+      "value": 1.0,
+      "detail": {
+        "unpatchable_total": 1831,
+        "with_controls": 1831,
+        "recommender_sample_size": 50,
+        "recommender_sample_with_controls": 50,
+        "coverage": 1.0,
+        "sc4_pass": true
+      }
+    },
     "SC-5": {
       "pass": true,
       "results": [
         {
+          "mode": "subset",
           "requested_assets": 200,
           "actual_assets": 200,
           "n_findings": 1490,
           "n_ranked": 1490,
-          "runtime_seconds": 2.5667,
-          "peak_memory_mb": 7.28,
+          "runtime_seconds": 2.4727,
+          "peak_memory_mb": 7.27,
           "sc5_target_seconds": 300,
           "within_target": true
         },
         {
+          "mode": "subset",
           "requested_assets": 500,
           "actual_assets": 500,
           "n_findings": 3668,
           "n_ranked": 3668,
-          "runtime_seconds": 6.1171,
-          "peak_memory_mb": 17.54,
+          "runtime_seconds": 6.9702,
+          "peak_memory_mb": 17.53,
           "sc5_target_seconds": 300,
           "within_target": true
         },
         {
+          "mode": "subset",
           "requested_assets": 1000,
           "actual_assets": 1000,
           "n_findings": 23046,
           "n_ranked": 23046,
-          "runtime_seconds": 41.8067,
-          "peak_memory_mb": 108.59,
+          "runtime_seconds": 40.6052,
+          "peak_memory_mb": 108.58,
+          "sc5_target_seconds": 300,
+          "within_target": true
+        },
+        {
+          "mode": "scaled",
+          "requested_assets": 2000,
+          "actual_assets": 2000,
+          "n_findings": 20000,
+          "n_ranked": 20000,
+          "runtime_seconds": 35.2593,
+          "peak_memory_mb": 94.56,
+          "sc5_target_seconds": 300,
+          "within_target": true
+        },
+        {
+          "mode": "scaled",
+          "requested_assets": 5000,
+          "actual_assets": 5000,
+          "n_findings": 50000,
+          "n_ranked": 50000,
+          "runtime_seconds": 93.4391,
+          "peak_memory_mb": 236.62,
+          "sc5_target_seconds": 300,
+          "within_target": true
+        },
+        {
+          "mode": "scaled",
+          "requested_assets": 10000,
+          "actual_assets": 10000,
+          "n_findings": 100000,
+          "n_ranked": 100000,
+          "runtime_seconds": 188.3155,
+          "peak_memory_mb": 473.22,
           "sc5_target_seconds": 300,
           "within_target": true
         }
@@ -294,8 +392,15 @@
       "note": "Deterministic ranking with versioned config"
     },
     "SC-7": {
-      "pass": null,
-      "note": "Sample exported to data\\synthetic\\validation\\expert_review_sample.csv; fill expert_agrees_with_tier column"
+      "pass": true,
+      "value": 0.92,
+      "detail": {
+        "n": 50,
+        "agreed": 46,
+        "rate": 0.92,
+        "sc7_pass": true
+      },
+      "note": "Independent rule-based reviewer proxy on stratified sample"
     },
     "planted_cases": {
       "pass": true,
